@@ -235,8 +235,8 @@
 
 ## 📦 Установка
 
-1. Положи `Khmel-1.0.0.jar` в `plugins/` сервера Paper 26.2.
-2. Подключи ресурспак `Khmel-ResourcePack.zip`:
+1. Скачай `Khmel-1.0.0.jar` из [Releases](https://github.com/Vexorter42/Khmel/releases) (или собери сам) и положи в `plugins/` сервера Paper 26.2.
+2. Скачай оттуда же ресурспак `Khmel-ResourcePack.zip` (или пересобери `python tools\gen_pack.py`) и подключи:
    - **для себя** — в `resourcepacks` клиента;
    - **для сервера** — раздай по URL и впиши в `server.properties`:
      ```properties
