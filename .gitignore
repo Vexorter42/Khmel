@@ -1,0 +1,22 @@
+# Gradle / сборка
+.gradle/
+build/
+*.iml
+.idea/
+
+# Локальный сервер и логи
+server/
+logs/
+.tmp/
+
+# Python
+__pycache__/
+*.pyc
+
+# Личное (деплой-скрипты и доступы)
+tools/crafty_api.py
+
+# Готовые архивы и сгенерированные ассеты
+resourcepack/*.zip
+hamam/
+resourcepack/_check_items.png

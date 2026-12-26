@@ -1,0 +1,62 @@
+{
+  "puff": {
+    "subtitle": "Хмель: затяжка",
+    "sounds": [
+      {
+        "name": "khmel:puff",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "exhale": {
+    "subtitle": "Хмель: выдох дыма",
+    "sounds": [
+      {
+        "name": "khmel:exhale",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "ember": {
+    "subtitle": "Хмель: треск табака",
+    "sounds": [
+      {
+        "name": "khmel:ember",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "hookah_draw": {
+    "subtitle": "Хмель: кальян булькает",
+    "sounds": [
+      {
+        "name": "khmel:hookah_draw",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "broom_slap": {
+    "subtitle": "Хмель: шлепок веником",
+    "sounds": [
+      {
+        "name": "khmel:broom_slap_1",
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "khmel:broom_slap_2",
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "khmel:broom_slap_3",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+name: Khmel
+version: 1.0.0
+main: ru.khmel.KhmelPlugin
+api-version: '26.2'
+authors: [Khmel]
+description: "Пивоварение, виноделие, перегонка, выдержка и курение для Paper 26.2"
+commands:
+  khmel:
+    description: "Команды плагина Хмель"
+    usage: "/khmel help"
+    aliases: [hmel]
+permissions:
+  khmel.admin:
+    default: op
+    description: "Административные команды Хмеля"
