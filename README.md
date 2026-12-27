@@ -5,7 +5,7 @@
 
 ![Paper](https://img.shields.io/badge/Paper-26.2-2c3e50?style=for-the-badge)
 ![Java](https://img.shields.io/badge/Java-25-e76f00?style=for-the-badge)
-![Version](https://img.shields.io/badge/version-1.1.1-f4c430?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-1.2.0-f4c430?style=for-the-badge)
 ![Mood](https://img.shields.io/badge/настроение-кайф-brightgreen?style=for-the-badge)
 
 ---
@@ -160,6 +160,7 @@
 | Полынь | `CARROTS` | ПКМ полынью по грядке | 110 с |
 | Можжевельник | `FERN` → саженец → листва | ПКМ по земле/траве/подзолу/мху | 240 с |
 
+- У каждой культуры **свои модельки по стадиям роста** (хмель, виноград, табак, конопля, мята, полынь, можжевельник): рисуются через `ItemDisplay` из ресурспака, ванильные грядки не трогаются и на их фоне сразу видно, где что растёт.
 - Растёт при свете ≥ 8: влажная грядка ×1.0, сухая ×0.6, можжевельник на земле ×0.8.
 - Спелое: ПКМ — **1–3 сырья** (55% / 30% / 15%), куст остаётся и растёт заново. Сломал — столько же + 1 на новую посадку.
 - Прогресс живёт в `crops.yml`, перезапуск сервера переживает.
@@ -245,7 +246,7 @@
 
 ## 📦 Установка
 
-1. Скачай `Khmel-1.1.1.jar` из [Releases](https://github.com/Vexorter42/Khmel/releases) (или собери сам) и положи в `plugins/` сервера Paper 26.2.
+1. Скачай `Khmel-1.2.0.jar` из [Releases](https://github.com/Vexorter42/Khmel/releases) (или собери сам) и положи в `plugins/` сервера Paper 26.2.
 2. Скачай оттуда же ресурспак `Khmel-ResourcePack.zip` (или пересобери `python tools\gen_pack.py`) и подключи:
    - **для себя** — в `resourcepacks` клиента;
    - **для сервера** — раздай по URL и впиши в `server.properties`:
@@ -267,7 +268,7 @@
 # Сборка плагина
 $env:JAVA_HOME = 'C:\Program Files\Java\jdk-25.0.4'
 .\gradlew.bat build
-# → build/libs/Khmel-1.1.1.jar
+# → build/libs/Khmel-1.2.0.jar
 
 # Тесты (JUnit 5)
 .\gradlew.bat test

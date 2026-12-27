@@ -63,6 +63,7 @@ public final class Crops implements Listener {
     public void start() {
         load();
         lastNanos = System.nanoTime();
+        CropVisuals.install(plugin, this);
         task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 20L, 20L);
     }
 
@@ -71,6 +72,7 @@ public final class Crops implements Listener {
             task.cancel();
             task = null;
         }
+        CropVisuals.uninstall();
         save();
     }
 
@@ -121,16 +123,10 @@ public final class Crops implements Listener {
     }
 
     private static void applyStage(Block block, String crop, int stage) {
-        if (crop.equals("juniper")) {
-            block.setType(stageMaterial(crop, stage), false);
-            return;
+        if (block.getType() != Material.STRUCTURE_VOID) {
+            block.setType(Material.STRUCTURE_VOID, false);
         }
-        block.setType(stageMaterial(crop, stage), false);
-        BlockData data = block.getBlockData();
-        if (data instanceof Ageable age) {
-            age.setAge(Math.min(age.getMaximumAge(), stage));
-            block.setBlockData(data, false);
-        }
+        CropVisuals.stage(block.getLocation(), crop, stage);
     }
 
     // ------------------------------------------------------------------ взаимодействие
@@ -211,6 +207,7 @@ public final class Crops implements Listener {
             event.setExpToDrop(0);
             drop(st.crop, loc, mature(st) ? CropYield.roll() + 1 : 1);
             crops.remove(key(loc));
+            CropVisuals.remove(loc);
             save();
             return;
         }
@@ -219,6 +216,7 @@ public final class Crops implements Listener {
         if (above != null) {
             drop(above.crop, aboveLoc, mature(above) ? CropYield.roll() + 1 : 1);
             crops.remove(key(aboveLoc));
+            CropVisuals.remove(aboveLoc);
             aboveLoc.getBlock().setType(Material.AIR, false);
             save();
         }
@@ -257,7 +255,8 @@ public final class Crops implements Listener {
             }
             if (!st.loc.getWorld().isChunkLoaded(st.loc.getBlockX() >> 4, st.loc.getBlockZ() >> 4)) continue;
             Block block = st.loc.getBlock();
-            if (block.getType() != stageMaterial(st.crop, st.stage)) {
+            if (block.getType() != Material.STRUCTURE_VOID) {
+                CropVisuals.remove(st.loc);
                 remove.add(e.getKey());
                 continue;
             }

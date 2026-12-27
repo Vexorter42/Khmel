@@ -1913,6 +1913,270 @@ def write_drink_models():
         (MODELS / f"drink_{drink_id}.json").write_text(json.dumps(model, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+# ----------------------------------------------------------------------------- культуры (модели для ItemDisplay)
+
+CROP_MODELS = {"hops": 7, "grapes": 4, "tobacco": 5, "hemp": 4, "mint": 5, "wormwood": 5, "juniper": 3}
+
+
+def _blob(im: Image.Image, cx: float, cy: float, rx: float, ry: float, color, hi=None):
+    for y in range(int(cy - ry) - 1, int(cy + ry) + 2):
+        for x in range(int(cx - rx) - 1, int(cx + rx) + 2):
+            dx = (x - cx) / max(0.5, rx)
+            dy = (y - cy) / max(0.5, ry)
+            if dx * dx + dy * dy <= 1.0:
+                c = hi if (hi is not None and dx * 0.7 + dy < -0.55) else color
+                put(im, x, y, c)
+
+
+def _crop_hops(stage: int) -> Image.Image:
+    im = new_img()
+    stem, leaf, leaf_l, leaf_d = 0x4E7A2E, 0x4F8F3A, 0x7DBB4F, 0x35662A
+    cone, cone_l, cone_d = 0xB7D36A, 0xE2F29A, 0x7E9B3E
+    top = [13, 12, 10, 8, 6, 4, 2][stage]
+    for y in range(15, top - 1, -1):
+        x = 7 + (1 if (y + stage) % 4 == 0 else 0)
+        put(im, x, y, stem)
+        if y > 11:
+            put(im, x + 1, y, stem)
+    if stage >= 1:
+        _blob(im, 4, 12, 2.2, 1.4, leaf, leaf_l)
+        _blob(im, 11, 11, 2.2, 1.4, leaf, leaf_l)
+    if stage >= 2:
+        _blob(im, 4, 8, 2.0, 1.3, leaf if stage < 5 else leaf_d, leaf_l)
+        _blob(im, 11, 7, 2.0, 1.3, leaf, leaf_l)
+    if stage >= 3:
+        _blob(im, 4, 5, 1.8, 1.2, leaf, leaf_l)
+        _blob(im, 11, 4, 1.8, 1.2, leaf, leaf_l)
+    if stage == 4:
+        _blob(im, 7, top + 1, 1.2, 1.2, cone_d, cone)
+    if stage >= 5:
+        cones = [(4, 7), (11, 6)] if stage == 5 else [(3, 6), (11, 5), (7, top + 2)]
+        for cx, cy in cones:
+            _blob(im, cx, cy, 1.4, 2.0, cone, cone_l)
+            put(im, cx, cy + 2, cone_d)
+            put(im, cx - 1, cy + 1, cone_d)
+            put(im, cx, cy - 1, cone_l)
+    return im
+
+
+def _crop_grapes(stage: int) -> Image.Image:
+    im = new_img()
+    wood, wood_l = 0x6B4A2E, 0x8A633F
+    leaf, leaf_l, leaf_d = 0x4E8B35, 0x7DBA4F, 0x356326
+    grape, grape_l, grape_d = 0x7B3FA8, 0xB57BE0, 0x55277A
+    top = [13, 10, 7, 5][stage]
+    points = [(8, 15), (8, 14), (7, 13), (7, 12), (8, 11), (8, 10), (9, 9), (8, 8), (8, 7), (7, 6), (8, 5), (8, 4), (9, 3)]
+    for x, y in points:
+        if y >= top:
+            put(im, x, y, wood)
+            if y % 3 == 0:
+                put(im, x + 1, y, wood_l)
+    _blob(im, 6, 14, 1.5, 0.9, leaf, leaf_l)
+    if stage >= 1:
+        _blob(im, 4, 11, 2.4, 1.8, leaf, leaf_l)
+    if stage >= 2:
+        _blob(im, 12, 9, 2.6, 2.0, leaf, leaf_l)
+        _blob(im, 4, 7, 2.4, 1.8, leaf_d, leaf)
+    if stage == 3:
+        _blob(im, 12, 5, 2.2, 1.6, leaf, leaf_l)
+        _blob(im, 5, 4, 2.0, 1.5, leaf_d, leaf)
+    if stage == 2:
+        _blob(im, 6, 9, 1.3, 1.6, 0x9BBF5A, 0xC7E38B)
+        _blob(im, 11, 12, 1.2, 1.5, 0x9BBF5A, 0xC7E38B)
+    if stage == 3:
+        for cx, cy in [(5, 10), (11, 12)]:
+            _blob(im, cx, cy, 1.8, 2.2, grape, grape_l)
+            for dx, dy in [(-1, 0), (1, 1), (0, 2), (1, -1), (-1, 1)]:
+                put(im, cx + dx, cy + dy, grape_d if (dx + dy) % 2 else grape_l)
+    return im
+
+
+def _crop_tobacco(stage: int) -> Image.Image:
+    im = new_img()
+    stem, leaf, leaf_l, leaf_d = 0x6B7A3A, 0x3F7F2E, 0x6FA845, 0x2A5A22
+    flower, flower_l = 0xE27AA8, 0xF7B2CF
+    top = [13, 11, 9, 6, 3][stage]
+    for y in range(15, top - 1, -1):
+        put(im, 7, y, stem)
+        if y < 12:
+            put(im, 8, y, stem)
+    leaves = {
+        0: [(8, 14, 1.8, 1.0)],
+        1: [(5, 12, 2.2, 1.3), (10, 12, 2.2, 1.3), (7, 13, 1.6, 0.9)],
+        2: [(4, 12, 2.6, 1.5), (11, 12, 2.6, 1.5), (5, 9, 2.4, 1.4), (10, 9, 2.4, 1.4)],
+        3: [(4, 12, 2.8, 1.6), (11, 12, 2.8, 1.6), (5, 9, 2.6, 1.5), (10, 9, 2.6, 1.5), (5, 6, 2.4, 1.4), (10, 6, 2.4, 1.4)],
+        4: [(4, 12, 2.8, 1.6), (11, 12, 2.8, 1.6), (5, 9, 2.6, 1.5), (10, 9, 2.6, 1.5), (5, 6, 2.4, 1.4), (10, 6, 2.4, 1.4), (6, 4, 2.0, 1.2), (9, 4, 2.0, 1.2)],
+    }[stage]
+    for i, (cx, cy, rx, ry) in enumerate(leaves):
+        _blob(im, cx, cy, rx, ry, leaf_d if i % 2 else leaf, leaf_l)
+    if stage == 3:
+        put(im, 7, 2, 0xD7C65A)
+        put(im, 8, 3, 0xD7C65A)
+    if stage == 4:
+        for cx, cy in [(5, 3), (6, 2), (9, 2), (10, 3), (8, 1), (7, 1)]:
+            put(im, cx, cy, flower_l if cy == 2 else flower)
+    return im
+
+
+def _crop_hemp(stage: int) -> Image.Image:
+    im = new_img()
+    stem, stem_d = 0x5B8A33, 0x3C6222
+    leaf, leaf_l, bud, bud_l = 0x4F9B3C, 0x86C95B, 0xC9CF6A, 0xE9EE9B
+    top = [13, 10, 6, 2][stage]
+    for y in range(15, top - 1, -1):
+        put(im, 8, y, stem)
+        if y % 4 == 1:
+            put(im, 8, y, stem_d)
+    _blob(im, 6, 14, 1.5, 0.9, leaf, leaf_l)
+    _blob(im, 10, 14, 1.5, 0.9, leaf, leaf_l)
+    if stage >= 1:
+        _blob(im, 4, 12, 2.2, 1.4, leaf, leaf_l)
+        _blob(im, 12, 12, 2.2, 1.4, leaf, leaf_l)
+    if stage >= 2:
+        _blob(im, 3, 8, 2.6, 1.7, leaf, leaf_l)
+        _blob(im, 12, 8, 2.6, 1.7, leaf, leaf_l)
+    if stage == 2:
+        _blob(im, 8, 4, 1.2, 1.6, bud, bud_l)
+    if stage == 3:
+        _blob(im, 4, 4, 2.4, 1.5, leaf, leaf_l)
+        _blob(im, 11, 4, 2.4, 1.5, leaf, leaf_l)
+        _blob(im, 8, 2, 1.6, 2.2, bud, bud_l)
+        _blob(im, 5, 6, 1.4, 1.2, bud, bud_l)
+        _blob(im, 11, 6, 1.4, 1.2, bud, bud_l)
+    return im
+
+
+def _crop_mint(stage: int) -> Image.Image:
+    im = new_img()
+    stem, leaf, leaf_l, leaf_d = 0x3D8A55, 0x4FB56A, 0x8EE09C, 0x2F7D49
+    flower, flower_l = 0xB58BE0, 0xE2C9F7
+    top = [13, 11, 8, 6, 4][stage]
+    _blob(im, 7, 14, 1.6, 1.0, leaf_d, leaf)
+    for y in range(14, top - 1, -1):
+        put(im, 8, y, stem)
+    _blob(im, 6, 13, 1.6, 1.0, leaf, leaf_l)
+    _blob(im, 10, 13, 1.6, 1.0, leaf, leaf_l)
+    if stage >= 1:
+        _blob(im, 5, 11, 2.2, 1.3, leaf, leaf_l)
+        _blob(im, 11, 11, 2.2, 1.3, leaf, leaf_l)
+    if stage >= 2:
+        _blob(im, 5, 9 if stage >= 3 else 8, 2.0, 1.2, leaf_d, leaf_l)
+        _blob(im, 11, 9 if stage >= 3 else 8, 2.0, 1.2, leaf, leaf_l)
+    if stage >= 3:
+        _blob(im, 8, top + 1, 1.8, 1.4, leaf, leaf_l)
+    if stage == 3:
+        for cx, cy in [(8, top - 1), (7, top), (9, top)]:
+            put(im, cx, cy, flower)
+        put(im, 8, top + 1, leaf_l)
+    if stage == 4:
+        for cx, cy in [(6, 5), (10, 5), (8, 4), (6, 3), (10, 3), (8, 2)]:
+            put(im, cx, cy, flower_l if cy % 2 == 0 else flower)
+    return im
+
+
+def _crop_wormwood(stage: int) -> Image.Image:
+    im = new_img()
+    stem, leaf, leaf_l, leaf_d = 0x6E8268, 0x8FA99A, 0xC2D4C8, 0x5F7A6B
+    bud, bud_d = 0xD8D27A, 0xA8A456
+    top = [13, 11, 8, 6, 4][stage]
+    for y in range(15, top - 1, -1):
+        put(im, 8, y, stem)
+        put(im, 7, y, stem)
+
+    def sprig(cx, cy, rx, ry):
+        _blob(im, cx, cy, rx, ry, leaf_d, leaf)
+        _blob(im, cx, cy, max(1.0, rx - 0.9), max(0.8, ry - 0.5), leaf, leaf_l)
+
+    sprig(7, 13, 1.8, 1.1)
+    if stage >= 1:
+        sprig(4, 12, 2.2, 1.3)
+        sprig(12, 12, 2.2, 1.3)
+    if stage >= 2:
+        sprig(3, 9, 2.4, 1.5)
+        sprig(13, 9, 2.4, 1.5)
+        sprig(7, 10, 2.0, 1.2)
+    if stage >= 3:
+        sprig(4, 5, 2.0, 1.3)
+        sprig(12, 5, 2.0, 1.3)
+        sprig(8, 4, 1.8, 1.2)
+    if stage == 3:
+        for cx, cy in [(8, 2), (6, 3), (10, 3)]:
+            put(im, cx, cy, bud_d)
+    if stage == 4:
+        for cx, cy in [(4, 3), (12, 3), (8, 2), (6, 2), (10, 2), (2, 7), (14, 7)]:
+            put(im, cx, cy, bud)
+            put(im, cx, cy + 1, bud_d)
+    return im
+
+
+def _crop_juniper(stage: int) -> Image.Image:
+    im = new_img()
+    needle, needle_l, needle_d, trunk = 0x2F6B4F, 0x5C9A75, 0x1E4A37, 0x5A4632
+    berry, berry_l = 0x5B6BB5, 0x9CAEE6
+    if stage == 0:
+        put(im, 8, 15, trunk)
+        put(im, 8, 14, trunk)
+        _blob(im, 8, 13, 1.6, 1.2, needle, needle_l)
+        _blob(im, 6, 14, 1.3, 0.9, needle, needle_l)
+        _blob(im, 10, 14, 1.3, 0.9, needle, needle_l)
+    elif stage == 1:
+        for y in range(15, 11, -1):
+            put(im, 8, y, trunk)
+        _blob(im, 8, 11, 2.4, 1.8, needle, needle_l)
+        _blob(im, 5, 12, 2.0, 1.4, needle_d, needle)
+        _blob(im, 11, 12, 2.0, 1.4, needle_d, needle)
+        _blob(im, 8, 8, 1.6, 1.3, needle, needle_l)
+    else:
+        for y in range(15, 10, -1):
+            put(im, 8, y, trunk)
+            put(im, 9, y, trunk)
+        _blob(im, 8, 10, 4.0, 3.2, needle_d, needle)
+        _blob(im, 8, 9, 3.4, 2.6, needle, needle_l)
+        _blob(im, 4, 11, 2.6, 2.0, needle, needle_l)
+        _blob(im, 12, 11, 2.6, 2.0, needle, needle_l)
+        _blob(im, 8, 6, 2.4, 1.8, needle, needle_l)
+        for cx, cy in [(5, 9), (10, 8), (7, 7), (11, 11), (4, 12), (8, 11)]:
+            put(im, cx, cy, berry)
+            if (cx + cy) % 2:
+                put(im, cx, cy + 1, berry_l)
+            else:
+                put(im, cx + 1, cy, berry_l)
+    return im
+
+
+def crop_textures() -> dict[str, Image.Image]:
+    builders = {
+        "hops": _crop_hops, "grapes": _crop_grapes, "tobacco": _crop_tobacco, "hemp": _crop_hemp,
+        "mint": _crop_mint, "wormwood": _crop_wormwood, "juniper": _crop_juniper,
+    }
+    out: dict[str, Image.Image] = {}
+    for crop, count in CROP_MODELS.items():
+        for v in range(count):
+            out[f"crop_{crop}_{v}"] = builders[crop](v)
+    return out
+
+
+def write_crop_models():
+    """Крестовые модели культур по стадиям для ItemDisplay."""
+    for crop, count in CROP_MODELS.items():
+        for v in range(count):
+            name = f"crop_{crop}_{v}"
+            rot = {"angle": 45, "axis": "y", "origin": [8, 8, 8]}
+            model = {
+                "parent": "minecraft:block/block",
+                "textures": {"0": f"khmel:item/{name}", "particle": f"khmel:item/{name}"},
+                "elements": [
+                    {"from": [0.8, 0, 8], "to": [15.2, 16, 8], "rotation": rot, "shade": False,
+                     "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#0"},
+                               "south": {"uv": [0, 0, 16, 16], "texture": "#0"}}},
+                    {"from": [8, 0, 0.8], "to": [8, 16, 15.2], "rotation": rot, "shade": False,
+                     "faces": {"west": {"uv": [0, 0, 16, 16], "texture": "#0"},
+                               "east": {"uv": [0, 0, 16, 16], "texture": "#0"}}},
+                ],
+            }
+            (MODELS / f"{name}.json").write_text(json.dumps(model, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 # ----------------------------------------------------------------------------- запись
 
 def write_assets(textures: dict[str, Image.Image], glyphs):
@@ -1952,6 +2216,7 @@ def write_assets(textures: dict[str, Image.Image], glyphs):
     write_placed_hookahs()
     write_mouth_models()
     write_drink_models()
+    write_crop_models()
     # Звуки курения (нужны numpy/scipy/ffmpeg; если недоступны — остаётся уже собранный sounds/)
     try:
         import gen_sounds
@@ -2040,6 +2305,9 @@ def main():
     # напитки
     for drink_id, category, color in parse_drinks():
         textures[f"drink_{drink_id}"] = draw_drink(drink_id, category, color)
+
+    # культуры по стадиям роста (для ItemDisplay)
+    textures.update(crop_textures())
 
     glyphs = guide_glyphs(textures)
     write_assets(textures, glyphs)
