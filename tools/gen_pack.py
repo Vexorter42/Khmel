@@ -1798,6 +1798,69 @@ def tex_ladle(water: bool) -> Image.Image:
     return outlined(im)
 
 
+def tex_banya_hat_worn() -> Image.Image:
+    """Надеваемая шапка: 64x32 humanoid-слой (область головы), войлок с красной лентой."""
+    im = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
+    W, L, D = (247, 242, 228, 255), (255, 251, 240, 255), (216, 205, 180, 255)
+    R, RD = (178, 58, 58, 255), (138, 39, 39, 255)
+
+    def px(x, y, c):
+        if 0 <= x < 64 and 0 <= y < 32:
+            im.putpixel((x, y), c)
+
+    # верх головы (8..15, 0..7)
+    for y in range(0, 8):
+        for x in range(8, 16):
+            if x in (8, 15) or y in (0, 7):
+                c = D
+            elif (x + y) % 5 == 0:
+                c = L
+            elif (x + y) % 7 == 0:
+                c = D
+            else:
+                c = W
+            px(x, y, c)
+    for y in range(2, 6):
+        for x in range(10, 14):
+            px(x, y, L if (x + y) % 3 else W)
+
+    def face(x0, x1, shade):
+        for y in range(8, 12):
+            for x in range(x0, x1):
+                if y == 11:
+                    c = RD if shade or x % 2 == 0 else R
+                elif y == 8:
+                    c = D if shade else W
+                else:
+                    c = W
+                    if (x * 3 + y) % 7 == 0:
+                        c = D
+                    elif (x + y) % 5 == 0:
+                        c = L
+                    if shade and c == W:
+                        c = D
+                px(x, y, c)
+
+    face(0, 8, True)    # правый бок
+    face(8, 16, False)  # лицо (только лоб и лента, ниже — лицо игрока)
+    face(16, 24, True)  # левый бок
+    face(24, 32, False) # затылок
+    for x in (2, 3, 4, 5, 18, 19, 20, 21):
+        px(x, 12, D)
+    return im
+
+
+def write_worn_hat():
+    d = PACK / "assets" / "khmel" / "textures" / "entity" / "equipment" / "humanoid"
+    d.mkdir(parents=True, exist_ok=True)
+    tex_banya_hat_worn().save(d / "banya_hat.png")
+    eq = PACK / "assets" / "khmel" / "equipment"
+    eq.mkdir(parents=True, exist_ok=True)
+    (eq / "banya_hat.json").write_text(json.dumps(
+        {"layers": {"humanoid": [{"texture": "khmel:banya_hat"}]}}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8")
+
+
 def tex_banya_hat() -> Image.Image:
     return art([
         "................",
@@ -2227,6 +2290,7 @@ def write_assets(textures: dict[str, Image.Image], glyphs):
     write_mouth_models()
     write_drink_models()
     write_crop_models()
+    write_worn_hat()
     # Звуки курения (нужны numpy/scipy/ffmpeg; если недоступны — остаётся уже собранный sounds/)
     try:
         import gen_sounds

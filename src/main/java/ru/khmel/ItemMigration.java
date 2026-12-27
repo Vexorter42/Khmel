@@ -42,7 +42,9 @@ public final class ItemMigration {
                 }
             }
             if (fresh == null) {
-                if (DrinkTooltip.applyToExisting(stack, items)) {
+                boolean hatChanged = "banya_hat".equals(id) && HatModel.apply(stack);
+                boolean drinkChanged = DrinkTooltip.applyToExisting(stack, items);
+                if (hatChanged || drinkChanged) {
                     inv.setItem(i, stack);
                     changed++;
                 }

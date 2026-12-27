@@ -239,7 +239,7 @@ public final class DrunkManager implements Listener {
                 player.addPotionEffect(new PotionEffect(PotionEffectType.NAUSEA, 200, 0, false, true, true));
                 vomitTimers.put(id, VOMIT_INTERVAL_SECONDS);
             } else {
-                player.removePotionEffect(PotionEffectType.NAUSEA);
+                if (!BathNausea.active(player)) player.removePotionEffect(PotionEffectType.NAUSEA);
                 vomitTimers.put(id, VOMIT_INTERVAL_SECONDS);
             }
             if (current <= 0.0) {

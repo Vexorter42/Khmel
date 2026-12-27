@@ -59,8 +59,8 @@ public final class Extras implements Listener {
     public static final String GUIDE_BANYA = "&7Баня, душ и черпак:\n\n"
             + "&eЧерпак:&7 медь + палка. ПКМ по котлу с водой — черпнуть 1/3 котла (котёл не опустошается сразу). "
             + "ПКМ черпаком с водой по печке — пар, как от ведра.\n\n"
-            + "&eШапка:&7 3 белой шерсти + 2 нити (шерсть-нить-шерсть, шерсть-нить-шерсть → в форме: ШШШ / ШНШ). "
-            + "В шляпе в пару тошнит меньше.\n\n"
+            + "&eШапка:&7 5 белой шерсти + 1 нить (ШШШ / ШНШ). "
+            + "В пару без шапки мутит; в шапке не тошнит ни от пара, ни с перепою.\n\n"
             + "&eПар:&7 в облаке пара — регенерация и снятие усталости. "
             + "Потом облейся ведром воды (Shift+ПКМ) — скорость и снятие похмелья.\n\n"
             + "&eДуш:&7 водяной люк (trapdoor) над головой, ПКМ — освежает и смывает хмель.\n\n"
@@ -169,12 +169,13 @@ public final class Extras implements Listener {
         meta.displayName(Text.c("&fВойлочная шапка для бани"));
         meta.lore(List.of(
                 Text.c("&7Наденьте на голову — в пару"),
-                Text.c("&7тошнит меньше, даже если перепил")));
+                Text.c("&7не мутит и не тошнит с перепою")));
         meta.setItemModel(new NamespacedKey("khmel", "banya_hat"));
         meta.setMaxStackSize(1);
         meta.setUnbreakable(true);
         meta.getPersistentDataContainer().set(KEY_ID, PersistentDataType.STRING, "banya_hat");
         stack.setItemMeta(meta);
+        HatModel.apply(stack);
         return stack;
     }
 
@@ -236,6 +237,13 @@ public final class Extras implements Listener {
             player.removePotionEffect(PotionEffectType.MINING_FATIGUE);
             player.removePotionEffect(PotionEffectType.WEAKNESS);
             player.removePotionEffect(PotionEffectType.SLOWNESS);
+            if (player.getGameMode() != GameMode.SPECTATOR) {
+                if (hasBanyaHat(player)) {
+                    BathNausea.calm(player);
+                } else if (DrunkManager.percent(player) < 90) {
+                    BathNausea.expose(player);
+                }
+            }
             StatsManager.grant(player, "sauna");
         }
     }
