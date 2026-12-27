@@ -553,7 +553,14 @@ public final class HookahManager implements Listener {
     /** ПКМ мундштуком или красителем рядом с кальяном (до 6 блоков) — без прицеливания в пол. */
     @EventHandler
     public void onInteract(PlayerInteractEvent event) {
-        if (event.getHand() != EquipmentSlot.HAND) return;
+        if (event.getHand() != EquipmentSlot.HAND) {
+            if (event.getHand() == EquipmentSlot.OFF_HAND
+                    && isMouthpiece(event.getPlayer().getInventory().getItemInOffHand())) {
+                event.setCancelled(true);
+                event.setUseItemInHand(org.bukkit.event.Event.Result.DENY);
+            }
+            return;
+        }
         if (event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         Player player = event.getPlayer();
         if (player.isSneaking()) return;
@@ -562,13 +569,15 @@ public final class HookahManager implements Listener {
         String dyeName = dyeName(hand);
         if (!mouthpiece && dyeName == null) return;
         Interaction target = nearest(player, REACH);
+        if (mouthpiece || target != null) {
+            event.setCancelled(true);
+            event.setUseInteractedBlock(org.bukkit.event.Event.Result.DENY);
+            event.setUseItemInHand(org.bukkit.event.Event.Result.DENY);
+        }
         if (target == null) {
             if (mouthpiece) Text.send(player, "&7Рядом нет кальяна (нужно в радиусе 6 блоков).");
             return;
         }
-        event.setCancelled(true);
-        event.setUseInteractedBlock(org.bukkit.event.Event.Result.DENY);
-        event.setUseItemInHand(org.bukkit.event.Event.Result.DENY);
         if (mouthpiece) puff(player, target);
         else dye(player, target, dyeName, hand);
     }

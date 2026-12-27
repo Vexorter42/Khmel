@@ -31,8 +31,8 @@ public final class ItemMigration {
             ItemStack fresh = null;
             if (Items.RAW.containsKey(id)) {
                 fresh = items.raw(id, stack.getAmount());
-            } else if (id.equals("hookah_empty")) {
-                fresh = items.fromId("hookah_empty", stack.getAmount());
+            } else if (id.equals("hookah_empty") || id.equals("mouthpiece")) {
+                fresh = items.fromId(id, stack.getAmount());
             } else if (smoking(id)) {
                 if (id.equals("cigarette") || id.equals("cigar") || id.equals("joint")) {
                     fresh = items.fromId(id, stack.getAmount());

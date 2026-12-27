@@ -107,7 +107,7 @@ public final class Items {
         }
         meta.getPersistentDataContainer().set(keyId, PersistentDataType.STRING, id);
         stack.setItemMeta(meta);
-        if (id.equals("cigarette") || id.equals("cigar") || id.equals("joint")
+        if (id.equals("cigarette") || id.equals("cigar") || id.equals("joint") || id.equals("mouthpiece")
                 || (id.startsWith("hookah_") && !id.equals("hookah_empty"))) {
             SmokingUse.makeUsable(stack);
         }
@@ -331,7 +331,7 @@ public final class Items {
                     List.of("&7Остался после выкуренной сигареты", "&8Просто мусор"), null, null);
         }
         if (token.equals("mouthpiece")) {
-            return build("mouthpiece", "mouthpiece", "&eМундштук", Material.BOW,
+            return build("mouthpiece", "mouthpiece", "&eМундштук", Material.PAPER,
                     Math.max(1, Math.min(amount, 64)),
                     List.of("&7Возьмите в руку и ПКМ по кальяну",
                             "&7Или держите во второй руке с кальяном"), null, 64);
