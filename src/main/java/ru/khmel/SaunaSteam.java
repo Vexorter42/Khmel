@@ -148,6 +148,7 @@ public final class SaunaSteam implements Listener {
             }
             double progress = Math.min(1.0, elapsed / (double) STEAM_TICKS);
             SaunaMist.emit(world, base, progress);
+            Extras.steamTick(world, base, progress);
             if (elapsed >= STEAM_TICKS) it.remove();
         }
     }

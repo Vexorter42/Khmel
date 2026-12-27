@@ -273,6 +273,7 @@ public final class CauldronManager implements Listener {
             }
         }
         boolean wasDistill = st.mode == CauldronState.Mode.DISTILL;
+        if (out != null) Extras.stampBottles(List.of(out), player, d);
         block.setBlockData(Material.CAULDRON.createBlockData());
         block.getWorld().spawnParticle(org.bukkit.Particle.CLOUD, block.getLocation().add(0.5, 1.0, 0.5), 8, 0.3, 0.2, 0.3, 0.02);
         block.getWorld().playSound(block.getLocation(), wasDistill ? Sound.BLOCK_BREWING_STAND_BREW : Sound.ITEM_BOTTLE_FILL, 1f, 1f);

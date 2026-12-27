@@ -80,6 +80,14 @@ public final class SmokingListener implements Listener {
         boolean hookah = id.startsWith("hookah_") && !id.equals("hookah_empty");
         if (!hookah && !id.equals("cigarette") && !id.equals("joint") && !id.equals("cigar")) return;
 
+        if (player.isSneaking()) {
+            event.setCancelled(true);
+            event.setUseInteractedBlock(org.bukkit.event.Event.Result.DENY);
+            event.setUseItemInHand(org.bukkit.event.Event.Result.DENY);
+            Extras.blowSmokeRing(player, id, hand);
+            return;
+        }
+
         if (hookah && event.getAction() == Action.RIGHT_CLICK_BLOCK && event.getClickedBlock() != null) {
             event.setCancelled(true);
             event.setUseInteractedBlock(org.bukkit.event.Event.Result.DENY);

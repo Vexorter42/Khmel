@@ -235,7 +235,7 @@ public final class DrunkManager implements Listener {
                     timer = interval;
                 }
                 vomitTimers.put(id, timer);
-            } else if (current > 80.0) {
+            } else if (current > 80.0 && !Extras.hasBanyaHat(player)) {
                 player.addPotionEffect(new PotionEffect(PotionEffectType.NAUSEA, 200, 0, false, true, true));
                 vomitTimers.put(id, VOMIT_INTERVAL_SECONDS);
             } else {

@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
 class GuideBookTest {
     private static final Key GUIDE_FONT = Key.key("khmel", "guide");
     /** Страниц справки: книга, бочка, слои, люк, котёл, климат, качество, сырьё, фермерство, курение, сигареты, веники, кальян, вкусы, опьянение, команды. */
-    private static final int INFO_PAGES = 16;
+    private static final int INFO_PAGES = 17;
     private final Drinks drinks = new Drinks();
 
     @Test

@@ -1,0 +1,53 @@
+name: Build
+
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: gradle
+
+      - name: Python + Pillow
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+
+      - name: Tests and jar
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+
+      - name: Resource pack
+        run: python tools/gen_pack.py
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: khmel-${{ github.sha }}
+          path: |
+            build/libs/Khmel-*.jar
+            resourcepack/Khmel-ResourcePack.zip
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/libs/Khmel-*.jar
+            resourcepack/Khmel-ResourcePack.zip

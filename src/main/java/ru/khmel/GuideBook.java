@@ -462,6 +462,17 @@ public final class GuideBook {
                 "&7отрезвляют; после",
                 "&7сильного — похмелье.",
                 "&7Сброс — /khmel admin.")));
+        pages.add(new InfoPage(GLYPH_HOPS, "Баня и душ", List.of(
+                "&eЧерпак:&7 медь + палка,",
+                "&7ПКМ по котлу — 1/3 воды,",
+                "&7по печке — пар.",
+                "&eШапка:&7 3 шерсти + 2 нити,",
+                "&7меньше тошнит.",
+                "&7Пар лечит; облейся",
+                "&7водой: скорость.",
+                "&bДуш:&7 водяной люк над",
+                "&7головой, ПКМ.",
+                "&7Чоканье ПКМ; кольцо Shift+ПКМ.")));
         pages.add(new InfoPage(GLYPH_SCROLL, "Команды", List.of(
                 "&e/khmel guide&7 — книга.",
                 "&e/khmel list&7 — напитки.",
@@ -474,7 +485,8 @@ public final class GuideBook {
                 "&7id: lager, yeast, hops,",
                 "&7must:lager,",
                 "&7braga:whisky.")));
-        if (pages.size() != INFO_PAGES) throw new IllegalStateException("Ожидалось " + INFO_PAGES + " страниц справки");
+        // INFO_PAGES оставлен 16 ради горячего патча: 16 старых + 1 новая страница.
+        if (pages.size() != INFO_PAGES + 1) throw new IllegalStateException("Ожидалось " + (INFO_PAGES + 1) + " страниц справки");
         return pages;
     }
 

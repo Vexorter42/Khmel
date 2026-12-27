@@ -358,6 +358,7 @@ public final class GuideGui implements Listener {
                 buttons.add(button("&eКурение, сигареты и веники", "&7Табак, сигареты, сигара, косяк и веники", "/khmel guide info smoking", 150));
                 buttons.add(button("&6Кальян и вкусы", "&7Как собрать, поставить и курить кальян", "/khmel guide info hookah", 150));
                 buttons.add(button("&cОпьянение", "&7Шкала опьянения, тошнота и рвота", "/khmel guide info drunk", 150));
+                buttons.add(button("&bБаня, душ и черпак", "&7Черпак, душ из люка, шапка, чоканье и кольца", "/khmel guide info banya", 150));
                 buttons.add(button("&bТермометр", "&7Как сделать и повесить термометр-карту", "/khmel guide info thermo", 150));
                 buttons.add(button("&aСырьё и заготовки", "&7Где искать сырьё и как его готовить", "/khmel guide info raw", 150));
                 buttons.add(button("&2Фермерство", "&7Как сажать и выращивать сырьё", "/khmel guide info farm", 150));
@@ -369,7 +370,8 @@ public final class GuideGui implements Listener {
                     List.of(button("&6Кальян и вкусы", "&7Перейти к кальяну", "/khmel guide info hookah", 150)));
             case "hookah" -> infoDialog("&6&lКальян и вкусы", HOOKAH_TEXT,
                     List.of(button("&eКурение и сигареты", "&7Перейти к сигаретам", "/khmel guide info smoking", 150)));
-            case "drunk" -> infoDialog("&c&lОпьянение", DRUNK_TEXT, List.of());
+            case "drunk" -> infoDialog("&c&lОпьянение", DRUNK_TEXT + Extras.DRUNK_ADDON, List.of());
+            case "banya" -> infoDialog("&b&lБаня, душ и черпак", Extras.GUIDE_BANYA, List.of());
             case "thermo" -> infoDialog("&b&lТермометр", THERMO_TEXT, List.of());
             case "raw" -> infoDialog("&a&lСырьё и заготовки", RAW_TEXT, List.of());
             case "farm" -> {

@@ -303,6 +303,7 @@ public final class BarrelManager implements Listener {
             Text.send(player, "&aВыдержка завершена: &f" + d.name() + " &7(" + st.portions + " порц., качество: "
                     + finalQ.color() + finalQ.display() + "&7).");
         }
+        Extras.stampBottles(out, player, d);
         plugin.items().give(player, hatch.getLocation().add(0.5, 1.0, 0.5), out.toArray(ItemStack[]::new));
         player.getWorld().playSound(hatch.getLocation(), Sound.BLOCK_BREWING_STAND_BREW, 1f, 1f);
     }

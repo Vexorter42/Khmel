@@ -30,7 +30,7 @@ public final class RecipeUnlocker implements Listener {
         }
         for (String name : new String[]{"yeast", "cigarette", "cigar", "joint", "hookah_empty", "mouthpiece",
                 "broom_birch", "broom_oak", "broom_juniper",
-                "broom_birch_alt", "broom_oak_alt", "broom_juniper_alt", "guide_book"}) {
+                "broom_birch_alt", "broom_oak_alt", "broom_juniper_alt", "guide_book", "ladle", "banya_hat"}) {
             names.add(name);
         }
         for (String flavor : Items.HOOKAH_FLAVORS) names.add("hookah_" + flavor);

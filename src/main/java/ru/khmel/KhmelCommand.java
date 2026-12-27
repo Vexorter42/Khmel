@@ -102,7 +102,7 @@ public final class KhmelCommand implements CommandExecutor, TabCompleter {
                 }
                 if (args.length < 3) {
                     Text.send(sender, "&cИспользование: /khmel give <игрок> <id> [кол-во]");
-                    Text.send(sender, "&7Примеры: lager, drink_lager, must:lager, braga:whisky, young:whisky, guide_book, thermometer, mouthpiece, hookah_mint, hookah_juniper, hops, yeast, cigarette, cigar");
+                    Text.send(sender, "&7Примеры: lager, drink_lager, must:lager, braga:whisky, young:whisky, guide_book, thermometer, mouthpiece, ladle, ladle_water, banya_hat, hookah_mint, hookah_juniper, hops, yeast, cigarette, cigar");
                     return true;
                 }
                 Player target = Bukkit.getPlayerExact(args[1]);
@@ -220,7 +220,7 @@ public final class KhmelCommand implements CommandExecutor, TabCompleter {
         } else if (args.length == 3 && args[0].equalsIgnoreCase("give")) {
             String prefix = args[2].toLowerCase(Locale.ROOT);
             List<String> tokens = new ArrayList<>(Items.RAW.keySet());
-            tokens.addAll(List.of("vinegar", "cigarette", "joint", "cigar", "hookah_empty", "hookah_tobacco", "hookah_mint", "hookah_berry", "hookah_honey", "hookah_apple", "hookah_choco", "hookah_glow", "hookah_juniper", "hookah_grape", "hookah_melon", "mouthpiece", "okurok", "broom_birch", "broom_oak", "broom_juniper", "guide_book", "thermometer"));
+            tokens.addAll(List.of("vinegar", "cigarette", "joint", "cigar", "hookah_empty", "hookah_tobacco", "hookah_mint", "hookah_berry", "hookah_honey", "hookah_apple", "hookah_choco", "hookah_glow", "hookah_juniper", "hookah_grape", "hookah_melon", "mouthpiece", "okurok", "broom_birch", "broom_oak", "broom_juniper", "guide_book", "thermometer", "ladle", "ladle_water", "banya_hat"));
             for (Drink d : plugin.drinks().all()) {
                 tokens.add(d.id());
                 tokens.add(d.itemId());

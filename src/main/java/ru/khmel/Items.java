@@ -308,6 +308,8 @@ public final class Items {
 
     /** Создать предмет по id для команды /khmel give. */
     public ItemStack fromId(String token, int amount) {
+        ItemStack extra = Extras.fromId(this, token, amount);
+        if (extra != null) return extra;
         if (RAW.containsKey(token)) return raw(token, amount);
         if (token.equals("cigarette")) return withAmount(cigarette(), amount);
         if (token.equals("joint")) return withAmount(joint(), amount);

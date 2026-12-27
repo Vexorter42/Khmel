@@ -1773,6 +1773,146 @@ def write_mouth_models():
         }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+# ----------------------------------------------------------------------------- черпак, шапка и 3D-посуда
+
+def tex_ladle(water: bool) -> Image.Image:
+    im = new_img()
+    copper_hi, copper, copper_sh = 0xE8A06A, 0xC4743A, 0x8A4A24
+    wood_hi, wood, wood_sh = 0xA9783F, 0x7A5228, 0x4E3218
+    for i in range(9):
+        x, y = 7 + i, 8 - i
+        put(im, x, y, wood_sh)
+        put(im, x + 1, y, wood)
+        if x + 2 <= 15:
+            put(im, x + 2, y, wood_hi)
+    for y in range(7, 15):
+        for x in range(2, 11):
+            dx = (x - 5.5) / 3.5
+            dy = (y - 11.2) / 3.4
+            d = dx * dx + dy * dy
+            if d <= 1.0:
+                if water and d <= 0.55:
+                    put(im, x, y, 0x8FD0F5 if (x + y) % 3 == 0 else 0x3A8FD8)
+                else:
+                    put(im, x, y, copper_hi if y <= 10 else (copper if y <= 12 else copper_sh))
+    return outlined(im)
+
+
+def tex_banya_hat() -> Image.Image:
+    return art([
+        "................",
+        ".....oooooo.....",
+        "...ooWWWWWWoo...",
+        "..oWWWWWWWWWWo..",
+        "..oWWwwwwwwWWo..",
+        "..oWwwWWWWwwWo..",
+        "..oWwwWWWWwwWo..",
+        "..oWWwwwwwwWWo..",
+        "..oWWWWWWWWWWo..",
+        ".ooWWRRRRRRWWoo.",
+        "oWWWWWWWWWWWWWWo",
+        "oWwwwwwwwwwwwwWo",
+        ".oWwwwwwwwwwwwo.",
+        "..oooooooooooo..",
+        "................",
+        "................",
+    ], {"o": 0x4A4038, "W": 0xF7F2E4, "w": 0xD8CDB4, "R": 0xB23A3A})
+
+
+_VESSEL_REGIONS = {"hi": (0, 0, 8, 8), "top": (8, 0, 16, 8), "body": (0, 8, 8, 16), "shade": (8, 8, 16, 16)}
+
+
+def _vessel_box(x0, y0, z0, x1, y1, z1, side, top=None, down=None):
+    faces = {}
+    for name in ("north", "south", "east", "west"):
+        faces[name] = {"uv": list(_VESSEL_REGIONS[side]), "texture": "#0"}
+    faces["up"] = {"uv": list(_VESSEL_REGIONS[top or side]), "texture": "#0"}
+    faces["down"] = {"uv": list(_VESSEL_REGIONS[down or side]), "texture": "#0"}
+    return {"from": [x0, y0, z0], "to": [x1, y1, z1], "faces": faces}
+
+
+def _fill_alpha_quad(im, region, top, bottom, alpha=255):
+    x0, y0, x1, y1 = region
+    h = max(1, y1 - y0 - 1)
+    for y in range(y0, y1):
+        c = mix(top, bottom, (y - y0) / h)
+        for x in range(x0, x1):
+            im.putpixel((x, y), (c[0], c[1], c[2], alpha))
+
+
+def _vessel_atlas_glass(im, color, alpha):
+    r_hi, r_top, r_body, r_shade = (_VESSEL_REGIONS[k] for k in ("hi", "top", "body", "shade"))
+    _fill_alpha_quad(im, r_body, lighten(color, 0.28), darken(color, 0.22), alpha)
+    _fill_alpha_quad(im, r_shade, darken(color, 0.05), darken(color, 0.42), min(255, alpha + 15))
+    _fill_alpha_quad(im, r_top, lighten(color, 0.45), lighten(color, 0.20), min(255, alpha + 25))
+    _fill_alpha_quad(im, r_hi, 0xF6FCFF, 0xCFE7EE, 120)
+
+
+def _vessel_atlas(vessel: str, color: int) -> Image.Image:
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    r_hi, r_top, r_body, r_shade = (_VESSEL_REGIONS[k] for k in ("hi", "top", "body", "shade"))
+    if vessel == "mug":
+        _fill_alpha_quad(im, r_body, 0xB98550, 0x7A4E28)
+        stripe = mix(color, 0xA9743F, 0.25)
+        for y in (11, 12):
+            for x in range(0, 8):
+                im.putpixel((x, y), (stripe[0], stripe[1], stripe[2], 255))
+        _fill_alpha_quad(im, r_top, lighten(color, 0.62), mix(color, 0xFFFFFF, 0.45))
+        _fill_alpha_quad(im, r_hi, 0xC7925A, 0x946234)
+        _fill_alpha_quad(im, r_shade, 0x6E4622, 0x4A2E16)
+    elif vessel == "jar":
+        _vessel_atlas_glass(im, color, 220)
+        _fill_alpha_quad(im, r_hi, 0xC9CDD1, 0x8A9096)
+    else:
+        _vessel_atlas_glass(im, color, 205 if vessel == "goblet" else 220)
+    return im
+
+
+def write_drink_models():
+    """3D-посуда для напитков: кружка, бокал, рюмка или банка."""
+    for drink_id, category, color in parse_drinks():
+        if category in ("BEER", "CIDER", "HOT"):
+            vessel = "mug"
+        elif category in ("WINE", "LIQUEUR"):
+            vessel = "goblet"
+        elif category == "SPIRIT":
+            vessel = "shot"
+        else:
+            vessel = "jar"
+        atlas_id = f"drink3d_{drink_id}"
+        _vessel_atlas(vessel, color).save(TEX / f"{atlas_id}.png")
+        if vessel == "mug":
+            elements = [
+                _vessel_box(3.0, 0.0, 3.0, 13.0, 11.5, 13.0, "body", top="top"),
+                _vessel_box(2.6, 11.5, 2.6, 13.4, 13.6, 13.4, "top", top="top"),
+                _vessel_box(13.0, 7.6, 6.4, 15.6, 9.8, 9.6, "shade"),
+                _vessel_box(13.0, 2.0, 6.4, 15.6, 4.2, 9.6, "shade"),
+                _vessel_box(14.6, 4.2, 6.4, 15.8, 7.6, 9.6, "shade"),
+            ]
+        elif vessel == "goblet":
+            elements = [
+                _vessel_box(3.8, 7.0, 3.8, 12.2, 14.0, 12.2, "body", top="top"),
+                _vessel_box(7.2, 2.0, 7.2, 8.8, 7.0, 8.8, "hi"),
+                _vessel_box(4.4, 0.0, 4.4, 11.6, 1.5, 11.6, "body"),
+            ]
+        elif vessel == "shot":
+            elements = [
+                _vessel_box(4.4, 1.0, 4.4, 11.6, 9.5, 11.6, "body", top="top"),
+                _vessel_box(4.0, 0.0, 4.0, 12.0, 1.0, 12.0, "shade"),
+            ]
+        else:
+            elements = [
+                _vessel_box(4.0, 1.0, 4.0, 12.0, 12.0, 12.0, "body", top="top"),
+                _vessel_box(4.4, 12.0, 4.4, 11.6, 13.8, 11.6, "hi", top="hi"),
+            ]
+        model = {
+            "parent": "minecraft:block/block",
+            "textures": {"0": f"khmel:item/{atlas_id}", "particle": f"khmel:item/{atlas_id}"},
+            "elements": elements,
+        }
+        (MODELS / f"drink_{drink_id}.json").write_text(json.dumps(model, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 # ----------------------------------------------------------------------------- запись
 
 def write_assets(textures: dict[str, Image.Image], glyphs):
@@ -1811,6 +1951,7 @@ def write_assets(textures: dict[str, Image.Image], glyphs):
     # 3D-модели кальянов и предметов во рту для ItemDisplay (не 2D-иконки) и их текстуры-атласы
     write_placed_hookahs()
     write_mouth_models()
+    write_drink_models()
     # Звуки курения (нужны numpy/scipy/ffmpeg; если недоступны — остаётся уже собранный sounds/)
     try:
         import gen_sounds
@@ -1883,6 +2024,9 @@ def main():
     textures["broom_oak"] = tex_broom_oak()
     textures["broom_birch"] = tex_broom_birch()
     textures["broom_juniper"] = tex_broom_juniper()
+    textures["ladle"] = tex_ladle(False)
+    textures["ladle_water"] = tex_ladle(True)
+    textures["banya_hat"] = tex_banya_hat()
     textures["cigarette"] = tex_cigarette()
     textures["joint"] = tex_joint()
     textures["cigar"] = tex_cigar()
