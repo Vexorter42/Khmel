@@ -92,6 +92,7 @@ public final class Extras implements Listener {
     }
 
     public static synchronized void uninstall() {
+        ShowerManager.stopAll();
         if (instance != null) {
             HandlerList.unregisterAll(instance);
             instance = null;
@@ -303,14 +304,9 @@ public final class Extras implements Listener {
         }
 
         if (action == Action.RIGHT_CLICK_BLOCK && clicked != null && isShowerHead(clicked) && isUnder(player, clicked)) {
-            long now = System.currentTimeMillis();
-            String key = blockKey(clicked);
-            if (now >= showerCooldown.getOrDefault(key, 0L)) {
-                deny(event);
-                showerCooldown.put(key, now + 2500L);
-                shower(player, clicked);
-                return;
-            }
+            deny(event);
+            ShowerManager.toggle(player, clicked, this);
+            return;
         }
 
         boolean pourTarget = clicked != null && (isHot(clicked) || clicked.getType() == Material.WATER_CAULDRON);

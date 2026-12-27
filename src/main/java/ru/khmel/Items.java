@@ -160,6 +160,7 @@ public final class Items {
             m.getPersistentDataContainer().set(keyStage, PersistentDataType.STRING, young ? "young" : "final");
             m.getPersistentDataContainer().set(keyQuality, PersistentDataType.STRING, q.name());
         });
+        DrinkTooltip.apply(stack, d, young);
         return stack;
     }
 

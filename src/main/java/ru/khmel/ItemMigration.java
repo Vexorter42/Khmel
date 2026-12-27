@@ -41,7 +41,14 @@ public final class ItemMigration {
                     if (charges > 0) fresh = items.hookah(id.substring("hookah_".length()), charges);
                 }
             }
-            if (fresh == null || fresh.equals(stack)) continue;
+            if (fresh == null) {
+                if (DrinkTooltip.applyToExisting(stack, items)) {
+                    inv.setItem(i, stack);
+                    changed++;
+                }
+                continue;
+            }
+            if (fresh.equals(stack)) continue;
             inv.setItem(i, fresh);
             changed++;
         }
