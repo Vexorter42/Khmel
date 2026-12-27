@@ -5,7 +5,7 @@
 
 ![Paper](https://img.shields.io/badge/Paper-26.2-2c3e50?style=for-the-badge)
 ![Java](https://img.shields.io/badge/Java-25-e76f00?style=for-the-badge)
-![Version](https://img.shields.io/badge/version-1.2.0-f4c430?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-1.2.1-f4c430?style=for-the-badge)
 ![Mood](https://img.shields.io/badge/настроение-кайф-brightgreen?style=for-the-badge)
 
 ---
@@ -246,7 +246,7 @@
 
 ## 📦 Установка
 
-1. Скачай `Khmel-1.2.0.jar` из [Releases](https://github.com/Vexorter42/Khmel/releases) (или собери сам) и положи в `plugins/` сервера Paper 26.2.
+1. Скачай `Khmel-1.2.1.jar` из [Releases](https://github.com/Vexorter42/Khmel/releases) (или собери сам) и положи в `plugins/` сервера Paper 26.2.
 2. Скачай оттуда же ресурспак `Khmel-ResourcePack.zip` (или пересобери `python tools\gen_pack.py`) и подключи:
    - **для себя** — в `resourcepacks` клиента;
    - **для сервера** — раздай по URL и впиши в `server.properties`:
@@ -268,7 +268,7 @@
 # Сборка плагина
 $env:JAVA_HOME = 'C:\Program Files\Java\jdk-25.0.4'
 .\gradlew.bat build
-# → build/libs/Khmel-1.2.0.jar
+# → build/libs/Khmel-1.2.1.jar
 
 # Тесты (JUnit 5)
 .\gradlew.bat test

@@ -141,7 +141,7 @@ public final class CropVisuals implements Listener {
         return switch (crop) {
             case "hops" -> "crop_hops_" + clamp(stage, 0, 6);
             case "grapes" -> "crop_grapes_" + clamp(stage, 0, 3);
-            case "tobacco" -> "crop_tobacco_" + visual(stage, 7, 4);
+            case "tobacco_leaf", "tobacco" -> "crop_tobacco_" + visual(stage, 7, 4);
             case "hemp" -> "crop_hemp_" + clamp(stage, 0, 3);
             case "mint" -> "crop_mint_" + visual(stage, 7, 4);
             case "wormwood" -> "crop_wormwood_" + visual(stage, 7, 4);
