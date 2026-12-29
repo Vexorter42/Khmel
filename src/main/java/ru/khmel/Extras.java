@@ -87,12 +87,14 @@ public final class Extras implements Listener {
         if (instance != null) return;
         instance = new Extras();
         Bukkit.getPluginManager().registerEvents(instance, owner);
+        HatDisplay.start(owner);
         registerRecipes(owner);
         registerAchievements(owner);
     }
 
     public static synchronized void uninstall() {
         ShowerManager.stopAll();
+        HatDisplay.stop();
         if (instance != null) {
             HandlerList.unregisterAll(instance);
             instance = null;

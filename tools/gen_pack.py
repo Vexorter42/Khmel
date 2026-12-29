@@ -1851,14 +1851,107 @@ def tex_banya_hat_worn() -> Image.Image:
 
 
 def write_worn_hat():
+    """Ванильный слой шапки делаем прозрачным: объёмную модель рисует ItemDisplay на голове."""
     d = PACK / "assets" / "khmel" / "textures" / "entity" / "equipment" / "humanoid"
     d.mkdir(parents=True, exist_ok=True)
-    tex_banya_hat_worn().save(d / "banya_hat.png")
+    Image.new("RGBA", (64, 32), (0, 0, 0, 0)).save(d / "banya_hat.png")
     eq = PACK / "assets" / "khmel" / "equipment"
     eq.mkdir(parents=True, exist_ok=True)
     (eq / "banya_hat.json").write_text(json.dumps(
         {"layers": {"humanoid": [{"texture": "khmel:banya_hat"}]}}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
+
+
+HAT_STYLES = ("classic", "flaps", "pointed", "beret")
+_HAT_REGIONS = {"felt": (0, 0, 8, 8), "band": (8, 0, 16, 8), "felt_sh": (0, 8, 8, 16), "fluff": (8, 8, 16, 16)}
+
+
+def _hat_atlas() -> Image.Image:
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for (x0, y0, x1, y1), top, bottom in (
+            (_HAT_REGIONS["felt"], 0xF7F2E4, 0xE4DAC2),
+            (_HAT_REGIONS["band"], 0xC24747, 0x9A3030),
+            (_HAT_REGIONS["felt_sh"], 0xD8CDB4, 0xB8A98C),
+            (_HAT_REGIONS["fluff"], 0xFFFBF0, 0xE9E1D0)):
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                t = (y - y0) / max(1, y1 - y0 - 1)
+                c = mix(top, bottom, t)
+                if (x * 5 + y * 3) % 11 == 0:
+                    c = lighten(c, 0.25)
+                elif (x * 3 + y * 7) % 13 == 0:
+                    c = darken(c, 0.12)
+                im.putpixel((x, y), (c[0], c[1], c[2], 255))
+    return im
+
+
+def _hat_box(x0, y0, z0, x1, y1, z1, side="felt", top=None, down=None):
+    regions = _HAT_REGIONS
+    faces = {}
+    for name in ("north", "south", "east", "west"):
+        faces[name] = {"uv": list(regions[side]), "texture": "#0"}
+    faces["up"] = {"uv": list(regions[top or side]), "texture": "#0"}
+    faces["down"] = {"uv": list(regions[down or side]), "texture": "#0"}
+    return {"from": [x0, y0, z0], "to": [x1, y1, z1], "faces": faces}
+
+
+def _hat_elements(style: str):
+    if style == "flaps":
+        return [
+            _hat_box(3.4, 8.0, 3.4, 12.6, 13.2, 12.6, "felt", "felt"),
+            _hat_box(2.9, 7.0, 2.9, 13.1, 8.8, 13.1, "band", "band"),
+            _hat_box(2.0, 3.6, 5.4, 3.4, 8.2, 10.6, "felt_sh", "felt"),
+            _hat_box(12.6, 3.6, 5.4, 14.0, 8.2, 10.6, "felt_sh", "felt"),
+            _hat_box(3.0, 13.2, 5.0, 5.6, 14.2, 11.0, "fluff", "fluff", "fluff"),
+        ]
+    if style == "pointed":
+        return [
+            _hat_box(3.6, 7.4, 3.6, 12.4, 12.0, 12.4, "felt", "felt"),
+            _hat_box(3.0, 6.6, 3.0, 13.0, 8.4, 13.0, "band", "band"),
+            _hat_box(5.0, 12.0, 5.0, 11.0, 14.2, 11.0, "felt", "felt"),
+            _hat_box(6.3, 14.2, 6.3, 9.7, 16.0, 9.7, "felt", "felt"),
+            _hat_box(7.2, 16.0, 7.2, 8.8, 17.0, 8.8, "felt", "felt"),
+            _hat_box(6.6, 17.0, 6.6, 9.4, 19.4, 9.4, "fluff", "fluff", "fluff"),
+        ]
+    if style == "beret":
+        return [
+            _hat_box(2.0, 10.0, 2.0, 14.0, 13.2, 14.0, "felt", "felt"),
+            _hat_box(3.6, 8.4, 3.6, 12.4, 10.2, 12.4, "band", "band"),
+            _hat_box(4.4, 13.2, 4.4, 11.6, 14.6, 11.6, "felt", "felt"),
+            _hat_box(10.2, 13.8, 5.2, 12.8, 16.4, 7.8, "fluff", "fluff", "fluff"),
+        ]
+    return [
+        _hat_box(3.2, 7.6, 3.2, 12.8, 13.6, 12.8, "felt", "felt"),
+        _hat_box(2.7, 6.6, 2.7, 13.3, 8.6, 13.3, "band", "band"),
+        _hat_box(4.4, 13.6, 4.4, 11.6, 14.8, 11.6, "felt", "felt"),
+    ]
+
+
+def write_hat_models():
+    """Четыре фасона объёмной войлочной шапки: модель для рук/сундука и для ItemDisplay на голове."""
+    _hat_atlas().save(TEX / "banya_hat3d.png")
+    display = {
+        "gui": {"rotation": [30, 225, 0], "translation": [0, 0, 0], "scale": [0.625, 0.625, 0.625]},
+        "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.25, 0.25, 0.25]},
+        "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [0.5, 0.5, 0.5]},
+        "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
+        "thirdperson_lefthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
+        "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
+        "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
+    }
+    for style in HAT_STYLES:
+        model_id = f"banya_hat_{style}"
+        model = {
+            "parent": "minecraft:block/block",
+            "gui_light": "front",
+            "textures": {"0": "khmel:item/banya_hat3d", "particle": "khmel:item/banya_hat3d"},
+            "elements": _hat_elements(style),
+            "display": display,
+        }
+        (MODELS / f"{model_id}.json").write_text(json.dumps(model, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (ITEMS / f"{model_id}.json").write_text(json.dumps(
+            {"model": {"type": "minecraft:model", "model": f"khmel:item/{model_id}"}}, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8")
 
 
 def tex_banya_hat() -> Image.Image:
@@ -2291,6 +2384,7 @@ def write_assets(textures: dict[str, Image.Image], glyphs):
     write_drink_models()
     write_crop_models()
     write_worn_hat()
+    write_hat_models()
     # Звуки курения (нужны numpy/scipy/ffmpeg; если недоступны — остаётся уже собранный sounds/)
     try:
         import gen_sounds
