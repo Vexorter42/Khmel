@@ -359,6 +359,7 @@ public final class GuideGui implements Listener {
                 buttons.add(button("&6Кальян и вкусы", "&7Как собрать, поставить и курить кальян", "/khmel guide info hookah", 150));
                 buttons.add(button("&cОпьянение", "&7Шкала опьянения, тошнота и рвота", "/khmel guide info drunk", 150));
                 buttons.add(button("&bБаня, душ и черпак", "&7Черпак, душ из люка, шапка, чоканье и кольца", "/khmel guide info banya", 150));
+                buttons.add(button("&6Закуски и рассол", "&7Рецепты закусок, рассола, скраба и змеевика", "/khmel guide info snacks", 150));
                 buttons.add(button("&bТермометр", "&7Как сделать и повесить термометр-карту", "/khmel guide info thermo", 150));
                 buttons.add(button("&aСырьё и заготовки", "&7Где искать сырьё и как его готовить", "/khmel guide info raw", 150));
                 buttons.add(button("&2Фермерство", "&7Как сажать и выращивать сырьё", "/khmel guide info farm", 150));
@@ -372,6 +373,16 @@ public final class GuideGui implements Listener {
                     List.of(button("&eКурение и сигареты", "&7Перейти к сигаретам", "/khmel guide info smoking", 150)));
             case "drunk" -> infoDialog("&c&lОпьянение", DRUNK_TEXT + Extras.DRUNK_ADDON, List.of());
             case "banya" -> infoDialog("&b&lБаня, душ и черпак", Extras.GUIDE_BANYA, List.of());
+            case "snacks" -> infoDialog("&6&lЗакуски и рассол",
+                    "&eСолёные огурцы (×2):&7 2 морских огурца + сахар.\n"
+                            + "&eРассол:&7 огурцы + стеклянная бутылка. Снимает 45% опьянения и похмелья, прогоняет белочку.\n"
+                            + "&eСало (×2):&7 жареная свинина + пшеница. −6% опьянения, поглощение.\n"
+                            + "&eСухарики (×3):&7 хлеб. −5%, скорость 10 с.\n"
+                            + "&eКопчёное мясо:&7 говядина в коптильне. −10%, регенерация.\n"
+                            + "&eШашлык (×2):&7 стейк + палка + пшеница. −8%, регенерация.\n"
+                            + "&eУха:&7 треска + миска + сушёная ламинария + морковь. −12%, регенерация.\n"
+                            + "&eМедовый скраб (×2):&7 мёд + сахар + пшеница. ПКМ — снимает тошноту и слабость.\n"
+                            + "&eМедный змеевик:&7 3 медных слитка + железный. ПКМ по котлу — 3D-аппарат и голограмма прогресса, варка и перегонка на 50% быстрее.", List.of());
             case "thermo" -> infoDialog("&b&lТермометр", THERMO_TEXT, List.of());
             case "raw" -> infoDialog("&a&lСырьё и заготовки", RAW_TEXT, List.of());
             case "farm" -> {
