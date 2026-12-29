@@ -88,6 +88,9 @@ public final class Extras implements Listener {
         instance = new Extras();
         Bukkit.getPluginManager().registerEvents(instance, owner);
         HatDisplay.start(owner);
+        Snacks.install(owner);
+        StillManager.install(owner);
+        BathExtras.install(owner);
         registerRecipes(owner);
         registerAchievements(owner);
     }
@@ -95,6 +98,10 @@ public final class Extras implements Listener {
     public static synchronized void uninstall() {
         ShowerManager.stopAll();
         HatDisplay.stop();
+        Snacks.uninstall();
+        StillManager.uninstall();
+        BathExtras.uninstall();
+        Belochka.stopAll();
         if (instance != null) {
             HandlerList.unregisterAll(instance);
             instance = null;
@@ -183,6 +190,8 @@ public final class Extras implements Listener {
 
     public static ItemStack fromId(Items items, String token, int amount) {
         if (token == null) return null;
+        ItemStack snack = Snacks.fromId(items, token, amount);
+        if (snack != null) return snack;
         return switch (token) {
             case "ladle" -> ladle(false);
             case "ladle_water" -> ladle(true);
@@ -246,6 +255,7 @@ public final class Extras implements Listener {
                     BathNausea.expose(player);
                 }
             }
+            BathExtras.steam(player);
             StatsManager.grant(player, "sauna");
         }
     }

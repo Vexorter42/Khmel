@@ -2343,6 +2343,251 @@ def write_crop_models():
             (MODELS / f"{name}.json").write_text(json.dumps(model, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+# ----------------------------------------------------------------------------- закуски и белочка
+
+def tex_pickles() -> Image.Image:
+    return outlined(art([
+        "................",
+        "......gg........",
+        "....ggGGgg......",
+        "...gGGddGGg.....",
+        "..gGGd..dGGg....",
+        "..gGGg..gGGg....",
+        ".gGGdGGGGdGGg...",
+        ".gGGggggggGGg...",
+        "..gGGdGGdGGg....",
+        "...gGGggGGg.....",
+        "....ggGGgg......",
+        "......gg........",
+        "................",
+        "................",
+        "................",
+        "................",
+    ], {"g": 0x4E8B2E, "G": 0x8CC63F, "d": 0x3C6E22}))
+
+
+def tex_pickle_juice() -> Image.Image:
+    return outlined(art([
+        ".......cc.......",
+        "......cCCc......",
+        "......cCCc......",
+        ".....ggGGgg.....",
+        "....gGGGGGGg....",
+        "....gGGggGGg....",
+        "....gGggggGg....",
+        "....gGGGGGGg....",
+        "....gGddddGg....",
+        "....gGGGGGGg....",
+        "....gGGGGGGg....",
+        "....gGGGGGGg....",
+        ".....gGGGGg.....",
+        "......gggg......",
+        "................",
+        "................",
+    ], {"c": 0xB98A4A, "C": 0xD9B070, "g": 0x3C6E22, "G": 0x9CCB4A, "d": 0x6E9A34}))
+
+
+def tex_salo() -> Image.Image:
+    return outlined(art([
+        "................",
+        "................",
+        "..WWWWWWWWWW....",
+        ".WwwwwwwwwwwW...",
+        ".WwwpPppPppwW...",
+        ".WwpPppPppppW...",
+        ".WwwppppppwwW...",
+        ".WwwPppPppwwW...",
+        ".WwwwwwwwwwwW...",
+        "..WWWWWWWWWW....",
+        "....WwwwwW......",
+        "....WwppwW......",
+        ".....WWWW.......",
+        "................",
+        "................",
+        "................",
+    ], {"W": 0xF2E6DA, "w": 0xF7D9C9, "p": 0xE89A8A, "P": 0xB85C4A}))
+
+
+def tex_croutons() -> Image.Image:
+    return outlined(art([
+        "................",
+        "..BBBB...bbbb...",
+        ".BbbbbB..bBBb...",
+        ".BbbbbB...bb....",
+        "..BBBB..........",
+        "........BBBB....",
+        ".......BbbbbB...",
+        ".......BbbbbB...",
+        "........BBBB....",
+        "....bbbb........",
+        "...BbbbbB..BBBB.",
+        "...BbbbbB.BbbbbB",
+        "...BbbbbB.BbbbbB",
+        "....BBBB...BBBB.",
+        "................",
+        "................",
+    ], {"B": 0x8B5A2B, "b": 0xD9A55C}))
+
+
+def tex_smoked_meat() -> Image.Image:
+    return outlined(art([
+        "................",
+        "....RRRRRR......",
+        "...RrrrrrrR.....",
+        "..RrrRRRRrrR....",
+        "..RrRrrrrRrrR...",
+        "..RrRrpprRrrR...",
+        "..RrRrpprRrrR...",
+        "..RrRrrrrRrrR...",
+        "..RrrRRRRrrR....",
+        "...RrrrrrrR.....",
+        "....RRRRRR......",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ], {"R": 0x4A2418, "r": 0x8B3A2A, "p": 0xD98A6A}))
+
+
+def tex_shashlik() -> Image.Image:
+    return outlined(art([
+        "................",
+        "..........SS....",
+        ".........SS.....",
+        "........mm......",
+        ".......mMMm.....",
+        "......nmmMm.....",
+        ".....nNNNNn.....",
+        "....mmnnmm......",
+        "...mMMmmMm......",
+        "..nNNn..nn......",
+        ".SS.............",
+        "SS..............",
+        "................",
+        "................",
+        "................",
+        "................",
+    ], {"S": 0xC9A36B, "m": 0x8B3A2A, "M": 0xB85C3A, "n": 0xF2E6C8, "N": 0xD9C48A}))
+
+
+def tex_fish_soup() -> Image.Image:
+    return outlined(art([
+        "................",
+        ".......ff.......",
+        "......fFFf..s...",
+        "..s...fFFf..s...",
+        "...s..fFFf.s....",
+        "....s.BBBB.s....",
+        ".......BBBB.....",
+        "....BBBBBBBB....",
+        "...BbbbbbbbbB...",
+        "...BbFbbbbFbB...",
+        "...BbbbbbbbbB...",
+        "....BbbbbbbB....",
+        ".....BBBBBB.....",
+        "................",
+        "................",
+        "................",
+    ], {"B": 0x8B5A2B, "b": 0xD9B070, "f": 0x6FA8C9, "F": 0xBFE3F2, "s": 0xE8F2F7}))
+
+
+def tex_still_coil() -> Image.Image:
+    return outlined(art([
+        "................",
+        "......CCCC......",
+        "....CCccccCC....",
+        "...Cc......cC...",
+        "..Cc..CCCC..cC..",
+        "..Cc.CccccC.cC..",
+        "..Cc.Cc..cC.cC..",
+        "..Cc.Cc..cC.cC..",
+        "..Cc.CccccC.cC..",
+        "..Cc..CCCC..cC..",
+        "...Cc......cC...",
+        "....CCccccCC....",
+        "......CCCC......",
+        ".......cc.......",
+        "......cc........",
+        "................",
+    ], {"C": 0xE08A4A, "c": 0xB8642A}))
+
+
+def tex_bath_scrub() -> Image.Image:
+    return outlined(art([
+        "................",
+        ".....LLLLL......",
+        "....LlllllL.....",
+        ".....CCCC.......",
+        "....HhhhhH......",
+        "...HhHHHHhH.....",
+        "...HhHHHHhH.....",
+        "...HhHHHHhH.....",
+        "...HhHHHHhH.....",
+        "....HhhhhH......",
+        ".....HHHH.......",
+        "....gGgGg.......",
+        "................",
+        "................",
+        "................",
+        "................",
+    ], {"L": 0x8B5A2B, "l": 0xB98A4A, "C": 0xE8C86A, "H": 0xB8862A, "h": 0xE8B84B, "g": 0x4E8B2E, "G": 0x8CC63F}))
+
+
+_BELOCHKA_REGIONS = {"fur": (0, 0, 8, 8), "cream": (8, 0, 16, 8), "dark": (0, 8, 8, 16), "pink": (8, 8, 16, 16)}
+
+
+def _belochka_atlas() -> Image.Image:
+    im = Image.new("RGBA", (16, 16), (255, 255, 255, 255))
+    colors = {"fur": (247, 247, 242), "cream": (232, 228, 216), "dark": (42, 38, 34), "pink": (232, 160, 160)}
+    for key, (x0, y0, x1, y1) in _BELOCHKA_REGIONS.items():
+        r, g, b = colors[key]
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                tone = ((x * 7 + y * 5) % 9 - 4) * 3
+                im.putpixel((x, y), (max(0, min(255, r + tone)), max(0, min(255, g + tone)), max(0, min(255, b + tone)), 255))
+    return im
+
+
+def _belochka_box(x0, y0, z0, x1, y1, z1, side, top=None, down=None):
+    faces = {}
+    for name in ("north", "south", "east", "west"):
+        faces[name] = {"uv": list(_BELOCHKA_REGIONS[side]), "texture": "#0"}
+    faces["up"] = {"uv": list(_BELOCHKA_REGIONS[top or side]), "texture": "#0"}
+    faces["down"] = {"uv": list(_BELOCHKA_REGIONS[down or side]), "texture": "#0"}
+    return {"from": [x0, y0, z0], "to": [x1, y1, z1], "faces": faces}
+
+
+def write_belochka_model():
+    _belochka_atlas().save(TEX / "belochka_atlas.png")
+    elements = [
+        _belochka_box(6.0, 5.2, 5.4, 10.0, 9.0, 10.0, "fur", "fur"),
+        _belochka_box(6.3, 5.4, 5.0, 9.7, 8.2, 5.6, "cream", "cream"),
+        _belochka_box(6.2, 8.6, 4.6, 9.8, 11.6, 8.2, "fur", "fur"),
+        _belochka_box(6.3, 11.6, 5.2, 7.3, 13.2, 6.2, "fur", "pink"),
+        _belochka_box(8.7, 11.6, 5.2, 9.7, 13.2, 6.2, "fur", "pink"),
+        _belochka_box(6.7, 10.2, 4.5, 7.3, 10.8, 4.7, "dark"),
+        _belochka_box(8.7, 10.2, 4.5, 9.3, 10.8, 4.7, "dark"),
+        _belochka_box(7.7, 9.4, 4.4, 8.3, 9.9, 4.65, "dark"),
+        _belochka_box(7.4, 7.4, 9.8, 11.2, 12.8, 11.6, "cream", "fur"),
+        _belochka_box(8.6, 12.8, 10.0, 10.8, 14.6, 11.8, "fur", "fur"),
+        _belochka_box(6.0, 4.4, 4.8, 7.4, 5.4, 6.6, "cream", "cream"),
+        _belochka_box(8.6, 4.4, 4.8, 10.0, 5.4, 6.6, "cream", "cream"),
+        _belochka_box(6.0, 7.2, 4.6, 6.8, 8.0, 5.4, "fur", "fur"),
+        _belochka_box(9.2, 7.2, 4.6, 10.0, 8.0, 5.4, "fur", "fur"),
+    ]
+    model = {
+        "parent": "minecraft:block/block",
+        "gui_light": "front",
+        "textures": {"0": "khmel:item/belochka_atlas", "particle": "khmel:item/belochka_atlas"},
+        "elements": elements,
+    }
+    (MODELS / "belochka.json").write_text(json.dumps(model, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (ITEMS / "belochka.json").write_text(json.dumps(
+        {"model": {"type": "minecraft:model", "model": "khmel:item/belochka"}}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8")
+
+
 # ----------------------------------------------------------------------------- запись
 
 def write_assets(textures: dict[str, Image.Image], glyphs):
@@ -2385,6 +2630,7 @@ def write_assets(textures: dict[str, Image.Image], glyphs):
     write_crop_models()
     write_worn_hat()
     write_hat_models()
+    write_belochka_model()
     # Звуки курения (нужны numpy/scipy/ffmpeg; если недоступны — остаётся уже собранный sounds/)
     try:
         import gen_sounds
@@ -2460,6 +2706,15 @@ def main():
     textures["ladle"] = tex_ladle(False)
     textures["ladle_water"] = tex_ladle(True)
     textures["banya_hat"] = tex_banya_hat()
+    textures["pickles"] = tex_pickles()
+    textures["pickle_juice"] = tex_pickle_juice()
+    textures["salo"] = tex_salo()
+    textures["croutons"] = tex_croutons()
+    textures["smoked_meat"] = tex_smoked_meat()
+    textures["shashlik"] = tex_shashlik()
+    textures["fish_soup"] = tex_fish_soup()
+    textures["still_coil"] = tex_still_coil()
+    textures["bath_scrub"] = tex_bath_scrub()
     textures["cigarette"] = tex_cigarette()
     textures["joint"] = tex_joint()
     textures["cigar"] = tex_cigar()

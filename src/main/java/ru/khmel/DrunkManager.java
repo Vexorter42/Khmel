@@ -252,6 +252,7 @@ public final class DrunkManager implements Listener {
                     if (hang > 0) {
                         hangoverSeconds.put(id, hang);
                         Text.send(player, "&7Похмелье... Выпейте воды, молока или съешьте что-нибудь.");
+                        if (peak >= 95.0) Belochka.trigger(player);
                     }
                 }
             }

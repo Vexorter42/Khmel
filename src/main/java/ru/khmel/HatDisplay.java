@@ -99,7 +99,6 @@ public final class HatDisplay implements Listener {
         if (stack == null || stack.getType().isAir()) return false;
         String current = stack.getPersistentDataContainer().get(KEY_STYLE, PersistentDataType.STRING);
         String chosen = validStyle(current) ? current : randomStyle();
-        boolean ensureLore = !stack.getPersistentDataContainer().has(KEY_LORE, PersistentDataType.BYTE);
         NamespacedKey model = new NamespacedKey("khmel", "banya_hat_" + chosen);
         boolean[] changed = {false};
         stack.editMeta(meta -> {
@@ -112,10 +111,22 @@ public final class HatDisplay implements Listener {
                 meta.setItemModel(model);
                 changed[0] = true;
             }
-            if (!pdc.has(KEY_LORE, PersistentDataType.BYTE)) {
-                List<Component> lore = new ArrayList<>(meta.lore() == null ? List.of() : meta.lore());
-                lore.add(Text.c("&7Фасон: &f" + styleName(chosen)));
-                meta.lore(lore);
+            List<Component> want = new ArrayList<>();
+            want.add(Text.c("&7Наденьте на голову — в пару"));
+            want.add(Text.c("&7не мутит и не тошнит с перепою"));
+            want.add(Text.c("&7Фасон: &f" + styleName(chosen)));
+            List<Component> have = meta.lore() == null ? List.of() : meta.lore();
+            boolean same = have.size() == want.size();
+            if (same) {
+                for (int i = 0; i < want.size(); i++) {
+                    if (!Text.plain(have.get(i)).equals(Text.plain(want.get(i)))) {
+                        same = false;
+                        break;
+                    }
+                }
+            }
+            if (!same) {
+                meta.lore(want);
                 pdc.set(KEY_LORE, PersistentDataType.BYTE, (byte) 1);
                 changed[0] = true;
             }
@@ -176,11 +187,15 @@ public final class HatDisplay implements Listener {
                 display.setBillboard(Display.Billboard.FIXED);
                 display.setShadowRadius(0f);
                 display.setShadowStrength(0f);
+                display.setTeleportDuration(2);
+                display.setInterpolationDuration(2);
                 display.setPersistent(false);
                 display.addScoreboardTag(TAG);
                 DISPLAYS.put(player.getUniqueId(), display.getUniqueId());
                 continue;
             }
+            if (display.getTeleportDuration() != 2) display.setTeleportDuration(2);
+            if (display.getInterpolationDuration() != 2) display.setInterpolationDuration(2);
             NamespacedKey want = new NamespacedKey("khmel", "banya_hat_" + style);
             ItemStack shown = display.getItemStack();
             if (shown == null || !shown.hasItemMeta() || !shown.getItemMeta().hasItemModel()

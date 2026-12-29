@@ -331,7 +331,8 @@ public final class CauldronManager implements Listener {
             }
             if (!hasHeat(block)) continue;
             boolean wasReady = st.progress >= st.required;
-            st.progress = Math.min(cap, st.progress + 0.5);
+            double step = StillManager.isBoosted(st.loc) ? 0.75 : 0.5;
+            st.progress = Math.min(cap, st.progress + step);
             dirty = true;
             if (st.mode == CauldronState.Mode.BOIL) {
                 w.spawnParticle(org.bukkit.Particle.CAMPFIRE_COSY_SMOKE, center.add(0, 0.2, 0), 1, 0.12, 0.04, 0.12, 0.004);
