@@ -195,6 +195,7 @@ public final class HatDisplay implements Listener {
                 display.setShadowStrength(0f);
                 display.setTransformation(new Transformation(new Vector3f(0f, -0.05f, 0f), new Quaternionf(),
                         new Vector3f(1f, 1f, 1f), new Quaternionf()));
+                display.setTeleportDuration(1);
                 display.setPersistent(false);
                 display.addScoreboardTag(TAG);
                 DISPLAYS.put(player.getUniqueId(), display.getUniqueId());
@@ -208,6 +209,7 @@ public final class HatDisplay implements Listener {
                     || !want.equals(shown.getItemMeta().getItemModel())) {
                 display.setItemStack(modelItem(style));
             }
+            if (display.getTeleportDuration() != 1) display.setTeleportDuration(1);
             display.setRotation(player.getLocation().getYaw(), player.getLocation().getPitch());
         }
         Iterator<Map.Entry<UUID, UUID>> it = DISPLAYS.entrySet().iterator();
