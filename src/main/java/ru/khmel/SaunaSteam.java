@@ -62,45 +62,7 @@ public final class SaunaSteam implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onInteract(PlayerInteractEvent event) {
-        if (event.getHand() != EquipmentSlot.HAND || event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
-        Block clicked = event.getClickedBlock();
-        if (clicked == null) return;
-        Player player = event.getPlayer();
-        if (player.getGameMode() == org.bukkit.GameMode.SPECTATOR) return;
-        ItemStack hand = player.getInventory().getItemInMainHand();
-        boolean bucket = hand.getType() == Material.WATER_BUCKET;
-        boolean bottle = false;
-        if (!bucket && hand.getType() == Material.POTION && hand.getItemMeta() instanceof PotionMeta pm) {
-            bottle = pm.getBasePotionType() == PotionType.WATER;
-        }
-        if (!bucket && !bottle) return;
-        Block heat = findHeat(clicked);
-        if (heat == null) return;
-
-        Location center = heat.getLocation().add(0.5, 0.9, 0.5);
-        String key = player.getUniqueId() + ":" + heat.getWorld().getName() + ":" + heat.getX() + ":" + heat.getY() + ":" + heat.getZ();
-        long now = System.currentTimeMillis();
-        if (now < cooldown.getOrDefault(key, 0L)) return;
-
-        event.setCancelled(true);
-        event.setUseInteractedBlock(org.bukkit.event.Event.Result.DENY);
-        event.setUseItemInHand(org.bukkit.event.Event.Result.DENY);
-        cooldown.put(key, now + 1200L);
-
-        if (bucket) {
-            player.getInventory().setItemInMainHand(new ItemStack(Material.BUCKET));
-        } else {
-            player.getInventory().setItemInMainHand(new ItemStack(Material.GLASS_BOTTLE));
-        }
-        active.put(center.clone(), 0);
-        World world = center.getWorld();
-        if (world != null) {
-            world.playSound(center, Sound.BLOCK_FIRE_EXTINGUISH, 1.0f, 0.7f);
-            world.playSound(center, Sound.BLOCK_LAVA_EXTINGUISH, 0.6f, 1.3f);
-            world.spawnParticle(Particle.CAMPFIRE_COSY_SMOKE, center, 18, 0.35, 0.25, 0.35, 0.04);
-            world.spawnParticle(Particle.CLOUD, center, 6, 0.3, 0.2, 0.3, 0.03);
-        }
-        Text.send(player, "&7Ш-ш-ш... Пар поднялся от печки.");
+        // Банный пар теперь только от черпака с водой (Extras.pourLadle): ведро и бутылка просто тушат огонь.
     }
 
     private static boolean isHot(Block block) {
