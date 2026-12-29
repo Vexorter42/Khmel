@@ -2558,6 +2558,70 @@ def _belochka_box(x0, y0, z0, x1, y1, z1, side, top=None, down=None):
     return {"from": [x0, y0, z0], "to": [x1, y1, z1], "faces": faces}
 
 
+_STILL_REGIONS = {"cu": (0, 0, 8, 8), "cu_l": (8, 0, 16, 8), "cu_d": (0, 8, 8, 16), "brass": (8, 8, 16, 16)}
+
+
+def _still_atlas() -> Image.Image:
+    im = Image.new("RGBA", (16, 16), (255, 255, 255, 255))
+    colors = {"cu": ((201, 118, 58), (154, 82, 38)), "cu_l": ((232, 163, 106), (201, 118, 58)),
+              "cu_d": ((138, 74, 36), (94, 48, 22)), "brass": ((224, 184, 74), (168, 122, 42))}
+    for key, (x0, y0, x1, y1) in _STILL_REGIONS.items():
+        top, bottom = colors[key]
+        for y in range(y0, y1):
+            t = (y - y0) / 7.0
+            c = [round(top[i] + (bottom[i] - top[i]) * t) for i in range(3)]
+            for x in range(x0, x1):
+                if (x * 5 + y * 3) % 11 == 0:
+                    c2 = [min(255, v + 22) for v in c]
+                elif (x * 3 + y * 7) % 13 == 0:
+                    c2 = [max(0, v - 20) for v in c]
+                else:
+                    c2 = c
+                im.putpixel((x, y), (c2[0], c2[1], c2[2], 255))
+    return im
+
+
+def _still_box(x0, y0, z0, x1, y1, z1, side, top=None, down=None):
+    faces = {}
+    for name in ("north", "south", "east", "west"):
+        faces[name] = {"uv": list(_STILL_REGIONS[side]), "texture": "#0"}
+    faces["up"] = {"uv": list(_STILL_REGIONS[top or side]), "texture": "#0"}
+    faces["down"] = {"uv": list(_STILL_REGIONS[down or side]), "texture": "#0"}
+    return {"from": [x0, y0, z0], "to": [x1, y1, z1], "faces": faces}
+
+
+def write_still_model():
+    """3D-модель медного змеевика на котле (для ItemDisplay)."""
+    _still_atlas().save(TEX / "still_coil3d.png")
+    elements = [
+        _still_box(3.5, 0.0, 3.5, 12.5, 1.4, 12.5, "cu_d", "cu", "cu_d"),
+        _still_box(7.2, 1.4, 7.2, 8.8, 6.0, 8.8, "cu", "cu_l", "cu_d"),
+    ]
+    for y0 in (5.0, 7.0, 9.0):
+        y1 = y0 + 1.4
+        elements.extend([
+            _still_box(4.0, y0, 4.0, 12.0, y1, 6.4, "cu", "cu_l", "cu_d"),
+            _still_box(4.0, y0, 9.6, 12.0, y1, 12.0, "cu", "cu_l", "cu_d"),
+            _still_box(4.0, y0, 6.4, 6.4, y1, 9.6, "cu_l", "cu_l", "cu_d"),
+            _still_box(9.6, y0, 6.4, 12.0, y1, 9.6, "cu", "cu_l", "cu_d"),
+        ])
+    elements.extend([
+        _still_box(11.0, 10.4, 7.2, 13.2, 11.4, 8.8, "cu", "cu_l", "cu_d"),
+        _still_box(12.0, 6.5, 7.2, 13.2, 11.4, 8.8, "brass", "brass", "cu_d"),
+        _still_box(7.4, 10.4, 7.4, 8.6, 12.0, 8.6, "brass", "brass", "cu_d"),
+    ])
+    model = {
+        "parent": "minecraft:block/block",
+        "gui_light": "front",
+        "textures": {"0": "khmel:item/still_coil3d", "particle": "khmel:item/still_coil3d"},
+        "elements": elements,
+    }
+    (MODELS / "still_coil_3d.json").write_text(json.dumps(model, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (ITEMS / "still_coil_3d.json").write_text(json.dumps(
+        {"model": {"type": "minecraft:model", "model": "khmel:item/still_coil_3d"}}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8")
+
+
 def write_belochka_model():
     _belochka_atlas().save(TEX / "belochka_atlas.png")
     elements = [
@@ -2630,6 +2694,7 @@ def write_assets(textures: dict[str, Image.Image], glyphs):
     write_crop_models()
     write_worn_hat()
     write_hat_models()
+    write_still_model()
     write_belochka_model()
     # Звуки курения (нужны numpy/scipy/ffmpeg; если недоступны — остаётся уже собранный sounds/)
     try:
