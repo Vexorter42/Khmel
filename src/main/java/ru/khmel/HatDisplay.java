@@ -193,8 +193,8 @@ public final class HatDisplay implements Listener {
                 display.setBillboard(Display.Billboard.FIXED);
                 display.setShadowRadius(0f);
                 display.setShadowStrength(0f);
-                display.setInterpolationDuration(1);
-                display.setInterpolationDelay(0);
+                display.setTransformation(new Transformation(new Vector3f(0f, -0.05f, 0f), new Quaternionf(),
+                        new Vector3f(1f, 1f, 1f), new Quaternionf()));
                 display.setPersistent(false);
                 display.addScoreboardTag(TAG);
                 DISPLAYS.put(player.getUniqueId(), display.getUniqueId());
@@ -208,15 +208,7 @@ public final class HatDisplay implements Listener {
                     || !want.equals(shown.getItemMeta().getItemModel())) {
                 display.setItemStack(modelItem(style));
             }
-            float yaw = player.getLocation().getYaw();
-            float pitch = player.getLocation().getPitch();
-            Quaternionf rot = new Quaternionf()
-                    .rotationY((float) Math.toRadians(-yaw))
-                    .rotateX((float) Math.toRadians(pitch));
-            display.setTransformation(new Transformation(new Vector3f(0f, -0.05f, 0f), new Quaternionf(),
-                    new Vector3f(1f, 1f, 1f), rot));
-            display.setInterpolationDuration(1);
-            display.setInterpolationDelay(0);
+            display.setRotation(player.getLocation().getYaw(), player.getLocation().getPitch());
         }
         Iterator<Map.Entry<UUID, UUID>> it = DISPLAYS.entrySet().iterator();
         while (it.hasNext()) {
