@@ -28,6 +28,9 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.util.Transformation;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 /** Надеваемая войлочная шапка: 3D-модель на голове (ItemDisplay) и случайный фасон при крафте. */
 public final class HatDisplay implements Listener {
@@ -174,39 +177,46 @@ public final class HatDisplay implements Listener {
                 removeDisplay(player.getUniqueId());
                 continue;
             }
-            Location head = player.getEyeLocation().add(0, 0.125, 0);
-            World world = head.getWorld();
-            if (world == null) continue;
+            World world = player.getWorld();
             ItemDisplay display = currentDisplay(player.getUniqueId());
-            if (display == null || !display.isValid() || display.getWorld() != world) {
+            if (display != null && (!display.isValid() || display.getWorld() != world
+                    || display.getVehicle() != player
+                    || display.getLocation().distanceSquared(player.getLocation()) > 9.0)) {
                 removeDisplay(player.getUniqueId());
-                if (!world.isChunkLoaded(head.getBlockX() >> 4, head.getBlockZ() >> 4)) continue;
-                display = world.spawn(head, ItemDisplay.class);
+                display = null;
+            }
+            if (display == null) {
+                Location at = player.getLocation();
+                display = world.spawn(at, ItemDisplay.class);
                 display.setItemStack(modelItem(style));
                 display.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.NONE);
                 display.setBillboard(Display.Billboard.FIXED);
                 display.setShadowRadius(0f);
                 display.setShadowStrength(0f);
-                display.setTeleportDuration(1);
                 display.setInterpolationDuration(1);
+                display.setInterpolationDelay(0);
                 display.setPersistent(false);
                 display.addScoreboardTag(TAG);
                 DISPLAYS.put(player.getUniqueId(), display.getUniqueId());
-                continue;
+                if (!player.addPassenger(display)) {
+                    display.teleport(player.getEyeLocation().add(0, 0.125, 0));
+                }
             }
-            if (display.getTeleportDuration() != 1) display.setTeleportDuration(1);
-            if (display.getInterpolationDuration() != 1) display.setInterpolationDuration(1);
             NamespacedKey want = new NamespacedKey("khmel", "banya_hat_" + style);
             ItemStack shown = display.getItemStack();
             if (shown == null || !shown.hasItemMeta() || !shown.getItemMeta().hasItemModel()
                     || !want.equals(shown.getItemMeta().getItemModel())) {
                 display.setItemStack(modelItem(style));
             }
-            Location at = display.getLocation();
-            if (at.getWorld() != world || at.distanceSquared(head) > 0.0004
-                    || Math.abs(at.getYaw() - head.getYaw()) > 0.8 || Math.abs(at.getPitch() - head.getPitch()) > 0.8) {
-                display.teleport(head);
-            }
+            float yaw = player.getLocation().getYaw();
+            float pitch = player.getLocation().getPitch();
+            Quaternionf rot = new Quaternionf()
+                    .rotationY((float) Math.toRadians(-yaw))
+                    .rotateX((float) Math.toRadians(pitch));
+            display.setTransformation(new Transformation(new Vector3f(0f, -0.05f, 0f), new Quaternionf(),
+                    new Vector3f(1f, 1f, 1f), rot));
+            display.setInterpolationDuration(1);
+            display.setInterpolationDelay(0);
         }
         Iterator<Map.Entry<UUID, UUID>> it = DISPLAYS.entrySet().iterator();
         while (it.hasNext()) {
