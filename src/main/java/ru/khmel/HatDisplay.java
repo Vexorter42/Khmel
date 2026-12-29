@@ -187,15 +187,15 @@ public final class HatDisplay implements Listener {
                 display.setBillboard(Display.Billboard.FIXED);
                 display.setShadowRadius(0f);
                 display.setShadowStrength(0f);
-                display.setTeleportDuration(2);
-                display.setInterpolationDuration(2);
+                display.setTeleportDuration(1);
+                display.setInterpolationDuration(1);
                 display.setPersistent(false);
                 display.addScoreboardTag(TAG);
                 DISPLAYS.put(player.getUniqueId(), display.getUniqueId());
                 continue;
             }
-            if (display.getTeleportDuration() != 2) display.setTeleportDuration(2);
-            if (display.getInterpolationDuration() != 2) display.setInterpolationDuration(2);
+            if (display.getTeleportDuration() != 1) display.setTeleportDuration(1);
+            if (display.getInterpolationDuration() != 1) display.setInterpolationDuration(1);
             NamespacedKey want = new NamespacedKey("khmel", "banya_hat_" + style);
             ItemStack shown = display.getItemStack();
             if (shown == null || !shown.hasItemMeta() || !shown.getItemMeta().hasItemModel()
