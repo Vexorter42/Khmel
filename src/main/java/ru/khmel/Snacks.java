@@ -129,6 +129,8 @@ public final class Snacks implements Listener {
 
     public static ItemStack fromId(Items items, String token, int amount) {
         if (token == null) return null;
+        ItemStack extra = Cellar.fromId(items, token, amount);
+        if (extra != null) return extra;
         if ("pickles".equals(token)) return pickles(amount);
         if ("pickle_juice".equals(token)) return pickleJuice(amount);
         if ("salo".equals(token)) return salo(amount);

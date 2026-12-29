@@ -69,11 +69,17 @@ public final class KhmelPlugin extends JavaPlugin implements Listener {
         SmokeAmbience.start(this);
         Brooms.start(this);
         Extras.install(this);
+        Cellar.install(this);
+        BanyaPairing.install(this);
+        UpdateNotifier.start(this);
         getLogger().info("Хмель включён. Напитков: " + drinks.all().size() + ", рецептов: " + recipeKeys.size());
     }
 
     @Override
     public void onDisable() {
+        UpdateNotifier.stop();
+        BanyaPairing.uninstall();
+        Cellar.uninstall();
         Extras.uninstall();
         GuideGui.stop();
         ItemMigrationTask.stop();

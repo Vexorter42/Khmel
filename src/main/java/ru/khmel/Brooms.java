@@ -139,5 +139,6 @@ public final class Brooms implements Listener {
         };
         victim.sendActionBar(Text.c("&6Вас отшлёпали " + broomName + "! &7Пар и бодрость."));
         attacker.sendActionBar(Text.c("&aШлёп! &7Вы отшлёпали &f" + victim.getName() + " &7" + broomName + "."));
+        BanyaPairing.beat(attacker, victim);
     }
 }
