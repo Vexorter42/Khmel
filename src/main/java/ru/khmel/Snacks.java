@@ -140,7 +140,6 @@ public final class Snacks implements Listener {
         if ("fish_soup".equals(token)) return fishSoup(amount);
         if ("still_coil".equals(token)) return stillCoil(amount);
         if ("bath_scrub".equals(token)) return bathScrub(amount);
-        if ("kill_totem".equals(token)) return SpawnerKiller.totem(amount);
         return null;
     }
 
