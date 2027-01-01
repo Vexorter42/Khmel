@@ -5,7 +5,7 @@
 
 ![Paper](https://img.shields.io/badge/Paper-26.2-2c3e50?style=for-the-badge)
 ![Java](https://img.shields.io/badge/Java-25-e76f00?style=for-the-badge)
-![Version](https://img.shields.io/badge/version-1.3.0-f4c430?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-1.4.0-f4c430?style=for-the-badge)
 ![Mood](https://img.shields.io/badge/настроение-кайф-brightgreen?style=for-the-badge)
 
 ---
@@ -212,6 +212,13 @@
 - **Винный стеллаж** (6 дубовых досок + 2 стекла по бокам): 9 бутылок на выдержку, готовые забираются ПКМ пустой рукой.
 - **Жареные грибы** (2 коричневых гриба + красный + миска): −6% опьянения, регенерация.
 
+## 💀 Тотем забоя — автоматическая ферма мобов
+
+- **Тотем забоя** (`kill_totem`, `SOUL_LANTERN` + `IRON_SWORD`) — ПКМ по спавнеру или испытательному спавнеру включает зону радиусом 8 блоков; мобы в ней умирают от имени владельца тотема (или ближайшего игрока в 32 блоках, если владелец офлайн).
+- Опыт идёт напрямую убийце, дроп остаётся на земле (хопперы собирают). Прирученные мобы, иссушитель, дракон и хранитель не трогаются.
+- Повторный ПКМ выключает зону; при поломке спавнера зона снимается и выпадает тотем.
+- Зоны хранятся в `plugins/Khmel/spawnerkiller.yml`.
+
 ## 🌡️ Термометр — чтобы знать, где холодно
 
 - Предмет `thermometer` — карта `FILLED_MAP` со своей моделью и текстурой `khmel:thermometer`.
@@ -272,7 +279,7 @@
 
 ## 📦 Установка
 
-1. Скачай `Khmel-1.3.0.jar` из [Releases](https://github.com/Vexorter42/Khmel/releases) (или собери сам) и положи в `plugins/` сервера Paper 26.2.
+1. Скачай `Khmel-1.4.0.jar` из [Releases](https://github.com/Vexorter42/Khmel/releases) (или собери сам) и положи в `plugins/` сервера Paper 26.2.
 2. Скачай оттуда же ресурспак `Khmel-ResourcePack.zip` (или пересобери `python tools\gen_pack.py`) и подключи:
    - **для себя** — в `resourcepacks` клиента;
    - **для сервера** — раздай по URL и впиши в `server.properties`:
@@ -294,7 +301,7 @@
 # Сборка плагина
 $env:JAVA_HOME = 'C:\Program Files\Java\jdk-25.0.4'
 .\gradlew.bat build
-# → build/libs/Khmel-1.3.0.jar
+# → build/libs/Khmel-1.4.0.jar
 
 # Тесты (JUnit 5)
 .\gradlew.bat test

@@ -71,6 +71,7 @@ public final class KhmelPlugin extends JavaPlugin implements Listener {
         Extras.install(this);
         Cellar.install(this);
         BanyaPairing.install(this);
+        SpawnerKiller.install(this);
         UpdateNotifier.start(this);
         getLogger().info("Хмель включён. Напитков: " + drinks.all().size() + ", рецептов: " + recipeKeys.size());
     }
@@ -78,6 +79,7 @@ public final class KhmelPlugin extends JavaPlugin implements Listener {
     @Override
     public void onDisable() {
         UpdateNotifier.stop();
+        SpawnerKiller.uninstall();
         BanyaPairing.uninstall();
         Cellar.uninstall();
         Extras.uninstall();
